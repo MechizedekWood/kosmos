@@ -465,13 +465,15 @@ For a signed measure $\mu$ there is a set $P$ whose subsets all have measure $\g
 \end{figure}
 
 \begin{description}[style=nextline]
-  \item[\key{Hahn: P and N}] A set $A$ is cut into $A\cap P$ and $A\cap N$. Two bars show the gain and the loss, and where they end is $\mu(A)$.
-  \item[\key{Find P} (on $\R$ and $\R^2$)] Choose pieces of $\Omega$ and make $\mu(A)$ as large as you can. The best set is $P$, and the largest value is $\mu^+(\Omega)$.
-  \item[\key{Jordan}] $\mu^+$ and $\mu^-$ side by side. A slider adds the same measure $\kappa$ to both. The difference does not change, so a signed measure
-    is a difference of positive measures in many ways. Jordan's is the smallest: if $\mu=\nu_1-\nu_2$ with positive measures, then $\nu_1\ge\mu^+$ and $\nu_2\ge\mu^-$.
-  \item[\key{Walk along} $\R$] The path $F(x)=\mu((-\infty,x])$ climbs on $P$ and falls on $N$. All climbs together are $\mu^+$, all falls together $\mu^-$.
-  \item[\key{Integral}] $\int f\dx\mu=\int f\dx\mu^+-\int f\dx\mu^-$, with the slider for $N$.
+  \item[\key{Hahn: split the set}] $\Omega$ is grey at first. Paint a set $A$ and make $\mu(A)$ as large as you can. Green parts add to $\mu(A)$,
+    pink parts take away. The best set is $P$, and the largest value is $\mu^+(\Omega)$. Then $\Omega$ shows both colours, and you can move a small set $E$
+    over it: inside $P$ its measure is never negative, inside $N$ never positive. On $\R^2$ you paint with a round brush. On $\R^3$ you pull the two pieces apart.
+  \item[\key{Jordan: split the measure}] Three buttons show $\mu$, its two parts $\mu^+$ and $\mu^-$, or the total variation $\abs{\mu}=\mu^++\mu^-$. Drag the ends of $A$,
+    or $A$ as a whole, and compare $\mu(A)=\mu^+(A)-\mu^-(A)$ with $\abs{\mu}(A)=\mu^+(A)+\mu^-(A)$.
 \end{description}
+
+A signed measure is a difference of positive measures in many ways, because one can add the same measure to both parts. Jordan's pair is the smallest: if $\mu=\nu_1-\nu_2$ with
+positive measures, then $\nu_1\ge\mu^+$ and $\nu_2\ge\mu^-$. The integral with a signed measure is $\int f\dx\mu=\int f\dx\mu^+-\int f\dx\mu^-$. The tab \key{Integral} shows it if you choose \key{Signed}.
 
 \section{How formulas are tested}\label{sec:tests}
 
@@ -510,7 +512,7 @@ you chose. There are two possible answers.
     also saves the whole workspace as a JSON file, which can be opened again.
 \end{itemize}
 
-\section{Ten things to try}
+\section{Things to try}
 
 \begin{enumerate}
   \item \textbf{Bounded metric.} Type \type{|x - y|/(1 + |x - y|)} on $\R$ and raise $r$ towards $1$. The
@@ -529,7 +531,8 @@ you chose. There are two possible answers.
   \item \textbf{Two distances on a sphere.} On $\R^3$ open the example ``Sphere: straight way and way along the surface'' and raise $r$. Which of the two balls
     covers the sphere first?
   \item \textbf{One point matters.} Integrate \type{1 + sin(2*x)} on $[0,3]$ with \type{dx} and with \type{dx + 2*delta(1)}. By how much do the integrals differ, and why?
-  \item \textbf{Find $P$.} Open \key{Hahn \& Jordan} on $\R^2$, choose \key{Find P}, and try to beat the button \key{Best} $A$.
+  \item \textbf{Find $P$.} Open \key{Hahn \& Jordan} on $\R^2$ and load the example ``A ring''. Which shape has $P$? Paint it before you press \key{Show P and N}.
+  \item \textbf{Measure $0$, but not a null set.} In \key{Jordan} on $\R$ drag $A$ until $\mu(A)=0$ while $\abs{\mu}(A)>0$. How many such intervals are there?
 \end{enumerate}
 
 \section*{Credits}

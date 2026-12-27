@@ -35,11 +35,11 @@ Kosmos is a graphing tool for students of analysis. You type a formula, and the 
 - **Measure of a set** in ℝ, ℝ² or ℝ³: length, area, volume, densities, point masses, counting measures, the Cantor measure, probability distributions, or a measure you type. You also choose the σ-algebra. Measures can be positive or signed.
 - **Integral:** simple functions with *N* values approximate *f*, and their integrals are sums of rectangles. The same function with two measures gives two integrals, side by side.
 - **Limits:** the limit of the integrals next to the integral of the limit.
-- **Hahn and Jordan decomposition** of a signed measure: the sets *P* and *N*, a small game in which you find *P* yourself, μ⁺ and μ⁻ side by side, the path *F*(*x*) = μ((−∞, *x*]), and the integral as a difference.
+- **Hahn and Jordan decomposition** of a signed measure. Hahn: paint a set and make its measure as large as you can, and you have found *P*. Jordan: watch *μ* come apart into μ⁺ and μ⁻, or fold together to |*μ*|, and drag a set *A* through the picture.
 
 ![One function integrated with length and with a counting measure](docs/integral.png)
 
-![A signed measure on the plane: P is green, N is pink, and a set A is cut into two parts](docs/hahn.png)
+![A signed measure on the plane, split into the green set P and the pink set N, with a small set E that tests N](docs/hahn.png)
 
 ### Everywhere
 
