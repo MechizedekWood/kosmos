@@ -21,10 +21,16 @@
 \definecolor{rowc}{HTML}{009E73}
 \definecolor{vecu}{HTML}{7B2D8E}
 \definecolor{vecv}{HTML}{8A5A00}
+\definecolor{plus}{HTML}{00876A}
+\definecolor{minus}{HTML}{C2185B}
 
 % ---------- shorthands ----------
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\dx}{\,\mathrm{d}}
 \newcommand{\F}{\mathbb{F}}
 \newcommand{\norm}[1]{\left\lVert #1\right\rVert}
 \newcommand{\abs}[1]{\left\lvert #1\right\rvert}
@@ -42,26 +48,24 @@
 \begin{document}
 \begin{center}
   {\LARGE\bfseries Kosmos}\\[6pt]
-  {\large A guide to visualising metric, normed and inner product spaces}\\[6pt]
+  {\large A guide to visualising metric, normed, inner product and measure spaces}\\[6pt]
   December 2026
 \end{center}
 
 \section{What the software is for}
 
-Kosmos is a graphing tool for the three kinds of space met in a first
-course on analysis: metric spaces, normed spaces and inner product spaces. You
-type the formula for a distance $d$, a norm $\norm{\cdot}$ or an inner product
-$\ip{\cdot}{\cdot}$, and the app draws what the formula means: its balls, the
-vectors involved, and the numbers in the axioms. As in Desmos, every formula is a
-row, all visible rows share the same axes, and the picture follows while you type
-or move a slider.
+Kosmos is a graphing tool for four kinds of space met in the first courses on analysis and measure theory:
+metric spaces, normed spaces, inner product spaces and measure spaces. You type the formula for a distance $d$,
+a norm $\norm{\cdot}$, an inner product $\ip{\cdot}{\cdot}$ or a measure $\mu$, and the app draws what the formula
+means: its balls, the vectors involved, the sets it measures, and the numbers in the axioms. The picture follows
+while you type or move a slider.
 
 It is one web page, \type{index.html}. Open its address,
 \url{https://mechizedekwood.github.io/kosmos/}, or save the file and open it in a
 browser; nothing has to be installed. It loads three libraries from the internet when it
 starts (Math.js, Plotly and MathJax), so it needs a connection at that moment.
 
-\subsection*{The idea that connects the three parts}
+\subsection*{The idea that connects the first three parts}
 
 Every inner product gives a norm, and every norm gives a metric:
 \[
@@ -72,6 +76,7 @@ The app is built on this chain. A link below the rows opens an inner product as 
 norm it gives and, on $\R$, $\R^2$ and $\C$, a norm as the metric it gives. The
 pictures of the later spaces are therefore the pictures of the earlier ones with
 more structure: a norm adds vectors and scaling, and an inner product adds angles.
+Measure spaces answer another question, namely how large a set is.
 
 \subsection*{What is available where}
 
@@ -82,6 +87,8 @@ more structure: a norm adds vectors and scaling, and an inner product adds angle
 Kind & Set & Scalars & Pictures \\
 \midrule
 Metric space & $X\subseteq\R,\ \R^2,\ \C$ & -- & graph or surface of the distance from $p$ over the ball; plan and 3D views; two metrics side by side \\
+ & $X\subseteq\R^3$ & -- & the balls as parts of a solid, a surface, a curve or a set of points \\
+ & operations & -- & \key{Product}, \key{Quotient}, \key{Free product} \\
 \addlinespace
 Normed space & $\R$ & $\R$ & \key{Balls} \\
  & $\R^2$ & $\R$ & \key{Balls}, \key{Triangle inequality}, \key{Scaling}, \key{Parallelogram law}, \key{Nearest point} \\
@@ -92,7 +99,10 @@ Normed space & $\R$ & $\R$ & \key{Balls} \\
 Inner product space & $\R$ & $\R$ & \key{Balls} \\
  & $\R^2$ & $\R$ & \key{Balls}, \key{Parallelogram law} \\
  & $\C$ & $\R$ or $\C$ & \key{Balls}, \key{Parallelogram law} \\
- & functions & $\R$ or $\C$ & \key{Balls}, \key{Angle and projection}, \key{Orthogonal complement}, \key{Scaling}, \key{Parallelogram law} \\
+ & functions & $\R$ or $\C$ & \key{Balls}, \key{Angle, projection, scaling}, \key{Orthogonal complement}, \key{Parallelogram law} \\
+\addlinespace
+Measure space & $\Omega\subseteq\R,\ \R^2,\ \R^3$ & -- & \key{Measure}, \key{Integral}, \key{Hahn \& Jordan} \\
+ & $\Omega\subseteq\R$ & -- & \key{Limits} \\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -100,9 +110,11 @@ Inner product space & $\R$ & $\R$ & \key{Balls} \\
 \section{The screen}
 
 \begin{itemize}
-  \item \textbf{Top bar.} Three large tabs choose the kind of space. Next to them
+  \item \textbf{Top bar.} Four large tabs choose the kind of space. Next to them
     you choose the set and, for normed and inner product spaces, the scalars. Each
     combination keeps its own rows, so you can switch back and forth.
+  \item \textbf{Definition.} Above the rows stands what the space is, in its shortest form. Above the picture stands
+    the map that belongs to it, such as $d\colon X\times X\to\R$.
   \item \textbf{Rows, on the left.} One row for each formula, with a typeset version
     that shows how it was read. The eye hides a row, the number at its left edge moves
     it, and the cross deletes it. Below the rows are the vectors $u$ and $v$, a table
@@ -117,14 +129,14 @@ Inner product space & $\R$ & $\R$ & \key{Balls} \\
     rows, so you can change them.
 \end{itemize}
 
-There are five kinds of row:
+In the first three tabs there are five kinds of row:
 
 \begin{center}
 \small
 \begin{tabularx}{\textwidth}{@{}l L@{}}
 \toprule
 \key{Metric}, \key{Norm} or \key{Inner product} & the formula that is drawn. Up to six are drawn at once, each in the colour of its row (up to three in the picture \key{Distance}). \\
-\key{Domain} (metric spaces) & a condition for the points of $X$, such as \type{x > 0} or \type{x1\^{}2 + x2\^{}2 <= 1}. Several conditions must all hold. \\
+\key{Domain} (metric spaces) & a condition for the points of $X$, such as \type{x > 0} or \type{x1\^{}2 + x2\^{}2 <= 1}. On $\R$ it can also be a set, such as \type{Z} or \type{[0, 5)}. Several conditions must all hold. \\
 \key{Subspace} (normed and inner product spaces) & an equation such as \type{x2 = 2*x1} or \type{x1 + x2 + x3 = 0}. \\
 \key{Parameter} & a number with a slider, such as \type{q = 2}, or a function for the other rows, such as \type{g(t) = t\^{}2}. \\
 \key{Note} & plain text. \\
@@ -132,7 +144,7 @@ There are five kinds of row:
 \end{tabularx}
 \end{center}
 
-\section{Typing formulas}
+\section{Typing formulas}\label{sec:typing}
 
 \begin{center}
 \small
@@ -142,6 +154,7 @@ Space & Letters & Example \\
 \midrule
 Metric on $\R$ & \type{x}, \type{y} & \type{|x - y|/(1 + |x - y|)} \\
 Metric on $\R^2$ & \type{x1}, \type{x2}, \type{y1}, \type{y2} & \type{max(|x1 - y1|, |x2 - y2|)} \\
+Metric on $\R^3$ & \type{x1}, \type{x2}, \type{x3}, \type{y1}, \type{y2}, \type{y3} & \type{|x1 - y1| + |x2 - y2| + |x3 - y3|} \\
 Metric on $\C$ & \type{z}, \type{w} & \type{abs(z - w)} \\
 Norm on $\R^2$, $\R^3$ & \type{x1}, \type{x2}, \type{x3} & \type{|x1| + |x2| + |x3|} \\
 Norm on $\C$ & \type{z} & \type{abs(z)} \\
@@ -158,6 +171,26 @@ The usual functions are available (\type{sqrt}, \type{exp}, \type{ln}, \type{sin
 \type{conj} and \type{i} on $\C$. Cases are written with a question mark:
 \type{x == y ?\ 0 : 1} is the discrete metric. In a metric the first point varies
 and the second one is the fixed point $p$.
+
+\paragraph{Sets of numbers.} Wherever a space is a subset of $\R$, the menu $\Q\ \Z\ \N$ next to the text box
+offers common sets. You can also type them:
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}l L@{}}
+\toprule
+\type{Q}, \ \type{R \textbackslash{} Q} & the rational and the irrational numbers \\
+\type{Z}, \ \type{N}, \ \type{N0} & the integers, the natural numbers $1,2,3,\dots$, and the natural numbers with $0$ \\
+\type{2Z}, \ \type{2Z + 1}, \ \type{3Z + 1}, \ \type{2N} & the even and the odd integers, the integers with remainder $1$ after division by $3$, and the even natural numbers \\
+\type{primes} & the prime numbers \\
+\type{[0, 5)}, \ \type{\{1, 2, 3\}} & intervals and finite sets \\
+\type{Z \& [0, 10]}, \ \type{[0, 1] U \{2\}}, \ \type{R \textbackslash{} Z} & intersection, union and difference \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+In a product, $\Q$ and $\R\setminus\Q$ can only stand alone. In a free product, $X$ and $Y$ are lists of at most
+8 points or integers that go on in both directions, such as \type{Z} or \type{2Z}. Spaces of functions live on an interval or on $\R$.
 
 \section{Metric spaces}
 
@@ -181,6 +214,14 @@ $\conj{B}(p,r)=\{x\in X: f_p(x)\le r\}$.
   \item \textbf{Subsets.} A \key{Domain} row restricts $X$. The point $p$ cannot leave $X$,
     and balls are taken in $X$: in $X=[0,5]$ the ball $B(1,2)$ is $[0,3)$, which is
     open in $X$ although it contains the end point $0$.
+  \item \textbf{Sets of numbers.} In $X=\Z$ every point stands alone, and $B(0,1)=\{0\}$. In $X=\Q$ the picture is dotted,
+    because between any two rational numbers there are irrational ones, which do not belong to $X$. There the open and the closed ball
+    around $0$ with radius $\sqrt2$ are the same set, since no rational number has distance $\sqrt2$ from $0$. The app takes an end for rational
+    if it is within rounding error of a fraction with a denominator of at most 2000, or a decimal number with few digits.
+  \item \textbf{On $\R^3$} the graph of $f_p$ would need a fourth axis, so the balls themselves are drawn. A \key{Domain} row
+    decides what $X$ is: \type{x1\^{}2 + x2\^{}2 + x3\^{}2 <= 4} is a solid, \type{x1\^{}2 + x2\^{}2 + x3\^{}2 = 4} a sphere, and two
+    equations give a curve. A ball in $X$ is then a piece of that solid, surface or curve. The point $p$ has one slider for each coordinate and
+    stays in $X$.
   \item \textbf{\key{Swap arguments}} draws $d(p,x)$ in place of $d(x,p)$. The pictures differ
     exactly when $d$ is not symmetric about $p$.
 \end{itemize}
@@ -190,6 +231,21 @@ negative values, points other than $p$ at distance $0$, values that are undefine
 real, and $d(p,p)\ne0$. It does \emph{not} test symmetry or the triangle inequality for
 metrics. For example, $(x-y)^2$ shows none of these signs, but $4>1+1$ for the points
 $0,1,2$.
+
+\section{Operations on metric spaces}
+
+Next to \key{Metrics} the tab has a second part, \key{Operations}. It builds a new metric space from old ones. In every
+picture $p$ is the centre of a ball and $x$ another point, and both can be dragged.
+
+\begin{description}[style=nextline]
+  \item[\key{Product}] $X$ and $Y$ are sets of real numbers with their own distances, and $d$ is a formula in $a=d_X$ and
+    $b=d_Y$, such as \type{max(a, b)} or \type{sqrt(a\^{}2 + b\^{}2)}. The ball in the product is shown together with the balls in $X$ and in $Y$.
+  \item[\key{Quotient}] Rules such as \type{(x1 + 6, x2)} glue points of the plane, and the distance is the length of the shortest way when jumps
+    between glued points are free. Shifts, rotations and reflections give a cylinder, a M\"obius strip, a torus, a Klein bottle or a cone, and a
+    second picture shows how the sheet closes up.
+  \item[\key{Free product}] $X$ and $Y$ are lists of points with a base point. A point of $X*Y$ is a word whose letters come in turn from $X$
+    and $Y$, and the picture is a tree of copies of both spaces. The definition follows Bell and Dranishnikov.
+\end{description}
 
 \section{Normed spaces on \texorpdfstring{$\R$, $\R^2$, $\R^3$ and $\C$}{R, R2, R3 and C}}
 
@@ -253,12 +309,14 @@ scalars are allowed, because multiplication by $i$ leaves these sets.
 Here a vector is a function. You choose the space, type $u$ and $v$ as formulas in $x$, and
 type the norm with \type{sup( )}, \type{int( )}, values such as \type{f(0)}, and in the $C^1$ spaces
 the derivative \type{f'(x)}. Both \type{sup} and \type{int} run over the whole domain. The spaces are
-\[
-  C[a,b],\quad C^1[a,b],\quad C_b(\R),\quad C^1_b(\R),\quad C_0(\R),\quad
-  C(\R)\cap L^2(\R),\quad C(\R),\quad C^1(\R),
-\]
+\begin{gather*}
+  C[a,b],\quad C^1[a,b],\quad L^2(a,b),\\
+  C(\R),\quad C^1(\R),\quad C(\R)\cap L^2(\R),\quad L^2(\R),\quad C_b(\R),\quad C^1_b(\R),\quad C_0(\R),
+\end{gather*}
 where $C_b$ means bounded, $C^1_b$ bounded together with the derivative, and $C_0$ tending to
-$0$ at $\pm\infty$. The app says so if $u$ or $v$ does not lie in the chosen space. On $C(\R)$
+$0$ at $\pm\infty$. The switch $[a,b]\mid\R$ next to the space changes the domain, so $C[a,b]$ becomes $C(\R)$ with one click. The bar is the same
+for norms and for inner products. A function in $L^2$ may jump or be unbounded, as long as the integral of $\abs{f}^2$ is finite. There a value at a single
+point, such as \type{f(0)}, has no meaning. The app says so if $u$ or $v$ does not lie in the chosen space. On $C(\R)$
 and $C^1(\R)$ a formula such as $\sup\abs{f}$ is not a norm, since it is infinite for some functions.
 
 \begin{figure}[ht]
@@ -324,18 +382,96 @@ second argument, the app points that out.
   \item[\key{Parallelogram law}] It always holds here, and the lengths alone give the inner product
     back. Over $\R$ this reads $\ip{u}{v}=\tfrac14\bigl(\norm{u+v}^2-\norm{u-v}^2\bigr)$; over $\C$
     the app uses the version with four terms.
-  \item[\key{Angle and projection} (functions)] The projection
+  \item[\key{Angle, projection, scaling} (functions)] The projection
     $\frac{\ip{u}{v}}{\ip{v}{v}}\,v$, the remainder orthogonal to $v$, and the angle. A bar, or a disc for
     complex scalars, shows where $\ip{u}{v}$ lies within the Cauchy--Schwarz bound
-    $\norm{u}\,\norm{v}$.
-  \item[\key{Orthogonal complement} (functions)] The values of $\ip{f}{u}$, and the line where they are $0$.
-  \item[\key{Scaling} (functions)] A scalar leaves the first argument unchanged and the second one
-    conjugated.
+    $\norm{u}\,\norm{v}$. With a slider $u$ is replaced by $\lambda u$: the projection and $\ip{u}{v}$ are multiplied by $\lambda$, and for
+    $\lambda>0$ the angle stays the same.
+  \item[\key{Orthogonal complement} (functions)] The set $u^\perp=\{g\in V:\ip{g}{u}=0\}$. Every member has the form
+    \[ g=f-\frac{\ip{f}{u}}{\ip{u}{u}}\,u\qquad\text{with } f\in V. \]
+    The picture shows the member that belongs to $f=v$, several more in thin lines, and in the plane of $u$ and $v$ the line on which $\ip{\cdot}{u}$ is $0$.
 \end{description}
 
 For functions there is a second view, the \emph{plane spanned by} $u$ \emph{and} $v$. Its points are the
 functions $su+tv$. It is drawn so that lengths and angles are the ones measured by the inner product:
 orthogonal functions really meet at a right angle, although their graphs do not show it.
+
+\section{Measure spaces}
+
+A measure space is a triple $(\Omega,\mathcal F,\mu)$. You choose all three parts: the set $\Omega$, the $\sigma$-algebra $\mathcal F$, and
+the measure $\mu$ from a menu or as a formula. A measure is \key{Positive} or \key{Signed}.
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}l L@{}}
+\toprule
+Typed & Meaning \\
+\midrule
+\type{dx}, \ \type{dx dy}, \ \type{dx dy dz} & length, area, volume (Lebesgue measure) \\
+\type{2*x dx} & the measure with density $2x$ \\
+\type{delta(1)}, \ \type{3*delta(1, 0)} & a point mass \\
+\type{count(Z)}, \ \type{count} & counts the points with whole coordinates, or all points \\
+\type{cantor}, \ \type{prod(dx, delta(0))} & the Cantor measure on $\R$; a product of measures on $\R$ \\
+\type{dx - 2*delta(1)}, \ \type{sin(x) dx} & signed measures \\
+\midrule
+\type{[0, 2) U \{5\}}, \ \type{[0, 1] \textbackslash{} Q}, \ \type{C} & sets on $\R$, with the sets of numbers from Section~\ref{sec:typing} and the Cantor set \type{C} \\
+\type{x\^{}2 + y\^{}2 <= 4 and x > 0}, \ \type{[0, 1] x [0, 2]} & sets in the plane, and likewise in space \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection*{Measure of a set}
+
+On $\R$ the tab is a calculator for $\mu(A)$, $\mu(B)$, $\mu(A\cup B)$ and so on. In the plane and in space $A$ and $B$ are filled in their own
+colours. For a signed measure the picture is green where $\mu$ is positive and pink where it is negative; point masses are discs.
+
+The $\sigma$-algebra can be the Borel sets, the power set, only $\emptyset$ and $\Omega$, or the smallest one that contains the sets you type. In the last
+case the app finds its atoms. A set that cuts an atom in two has no measure, and the app says so.
+
+\subsection*{Integral}
+
+For $f\ge0$ and a number $N$ let $h$ be the largest value of $f$ divided by $N$. The simple function $s_N$ takes only the values $0,h,2h,\dots,Nh$, and
+$s_N\le f$. Its integral is a sum of horizontal rectangles of height $h$:
+\[
+  \int s_N\dx\mu=\sum_{k=1}^{N}h\cdot\mu(\{f\ge kh\})\ \longrightarrow\ \int f\dx\mu\qquad(N\to\infty).
+\]
+The slider runs through $N=1,\dots,50$, $100$, $1000$ and $\infty$. With a second measure $\nu$ the same layers get other rectangles, so one sees why the two
+integrals differ. Parts of $f$ below $0$ are subtracted. In space every layer is drawn as a disc whose area is the measure of $\{f\ge kh\}$.
+
+\subsection*{Limits}
+
+For a sequence $f_n$ the tab compares $\lim\int f_n\dx\mu$ with $\int\lim f_n\dx\mu$ in two graphs with one slider for $n$. For $f_n=n\cdot 1_{(0,1/n)}$ on
+$(0,1]$ the first is $1$ and the second $0$.
+
+\subsection*{Hahn and Jordan decomposition}
+
+For a signed measure $\mu$ there is a set $P$ whose subsets all have measure $\ge0$, and all subsets of $N=\Omega\setminus P$ have measure $\le0$. Then
+\[
+  \mu^+(A)=\mu(A\cap P),\qquad \mu^-(A)=-\mu(A\cap N),\qquad \mu=\mu^+-\mu^- .
+\]
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[xscale=1.9,yscale=.8]
+  \fill[plus,opacity=.12] (0,-2.3) rectangle (1.5708,2.3); \fill[minus,opacity=.12] (1.5708,-2.3) rectangle (3.1416,2.3); \fill[plus,opacity=.12] (3.1416,-2.3) rectangle (4.7124,2.3);
+  \fill[plus,opacity=.45] plot[domain=0:1.5708,samples=50] (\x,{2*sin(2*\x r)}) -- cycle;
+  \fill[minus,opacity=.45] plot[domain=1.5708:3.1416,samples=50] (\x,{2*sin(2*\x r)}) -- cycle;
+  \fill[plus,opacity=.45] plot[domain=3.1416:4.7124,samples=50] (\x,{2*sin(2*\x r)}) -- cycle;
+  \draw[->,gray] (0,0)--(5,0) node[right,black]{$x$};
+  \node[plus] at (.7854,2.65) {$P$}; \node[minus] at (2.3562,2.65) {$N$}; \node[plus] at (3.927,2.65) {$P$};
+\end{tikzpicture}
+\caption{The measure with density $2\sin 2x$ on $[0,\frac{3\pi}{2}]$. The green area is $\mu^+(\Omega)=4$, the pink one $\mu^-(\Omega)=2$, so $\mu(\Omega)=2$.}
+\label{fig:hahn}
+\end{figure}
+
+\begin{description}[style=nextline]
+  \item[\key{Hahn: P and N}] A set $A$ is cut into $A\cap P$ and $A\cap N$. Two bars show the gain and the loss, and where they end is $\mu(A)$.
+  \item[\key{Find P} (on $\R$ and $\R^2$)] Choose pieces of $\Omega$ and make $\mu(A)$ as large as you can. The best set is $P$, and the largest value is $\mu^+(\Omega)$.
+  \item[\key{Jordan}] $\mu^+$ and $\mu^-$ side by side. A slider adds the same measure $\kappa$ to both. The difference does not change, so a signed measure
+    is a difference of positive measures in many ways. Jordan's is the smallest: if $\mu=\nu_1-\nu_2$ with positive measures, then $\nu_1\ge\mu^+$ and $\nu_2\ge\mu^-$.
+  \item[\key{Walk along} $\R$] The path $F(x)=\mu((-\infty,x])$ climbs on $P$ and falls on $N$. All climbs together are $\mu^+$, all falls together $\mu^-$.
+  \item[\key{Integral}] $\int f\dx\mu=\int f\dx\mu^+-\int f\dx\mu^-$, with the slider for $N$.
+\end{description}
 
 \section{How formulas are tested}\label{sec:tests}
 
@@ -359,8 +495,9 @@ you chose. There are two possible answers.
   \item Suprema, integrals and derivatives of functions are computed numerically. Very thin spikes can be
     missed. On $\R$ the app judges from the behaviour far away whether a value is finite. Displayed values are rounded.
   \item Functions depend on one real variable, and only the first derivative is available.
-  \item There are no spaces of functions, and no $\R^3$, among the metric spaces. $\R^3$ is not yet offered for
-    inner products.
+  \item There are no spaces of functions among the metric spaces. $\R^3$ is not yet offered for inner products.
+  \item Measures on $\R$ treat intervals, points, $\Q$ and the Cantor set exactly. In the plane and in space the numbers are approximations, marked with
+    $\approx$. Whether a measure or an integral is infinite is judged from how its parts grow.
 \end{itemize}
 
 \section{Saving and sharing}
@@ -369,11 +506,11 @@ you chose. There are two possible answers.
   \item The work is saved in the browser automatically and is there again next time.
   \item \key{Share} copies a link that contains your work in all spaces. It works for others if
     you opened the app on its website, but not if you opened a file on your own computer.
-  \item \key{Export} saves the picture as PNG or, for flat pictures, as SVG, with the formulas above it. It
+  \item \key{Export} saves the picture as PNG, and many flat pictures also as SVG, with the formulas above it. It
     also saves the whole workspace as a JSON file, which can be opened again.
 \end{itemize}
 
-\section{Seven things to try}
+\section{Ten things to try}
 
 \begin{enumerate}
   \item \textbf{Bounded metric.} Type \type{|x - y|/(1 + |x - y|)} on $\R$ and raise $r$ towards $1$. The
@@ -389,6 +526,10 @@ you chose. There are two possible answers.
     the norms \type{sup(|f(x)|)} and \type{sup(|f(x)|) + sup(|f'(x)|)}. What does each do as $n$ grows?
   \item \textbf{Orthogonal functions.} Among the inner products of functions on $[-\pi,\pi]$ take $u(x)=x$ and
     $v(x)=\sin x$. Read the projection. It is the first term of the Fourier series of $x$, namely $2\sin x$.
+  \item \textbf{Two distances on a sphere.} On $\R^3$ open the example ``Sphere: straight way and way along the surface'' and raise $r$. Which of the two balls
+    covers the sphere first?
+  \item \textbf{One point matters.} Integrate \type{1 + sin(2*x)} on $[0,3]$ with \type{dx} and with \type{dx + 2*delta(1)}. By how much do the integrals differ, and why?
+  \item \textbf{Find $P$.} Open \key{Hahn \& Jordan} on $\R^2$, choose \key{Find P}, and try to beat the button \key{Best} $A$.
 \end{enumerate}
 
 \section*{Credits}
@@ -396,5 +537,7 @@ you chose. There are two possible answers.
 The interface is modelled on the Desmos Graphing Calculator. Formulas are evaluated with Math.js, drawn with
 Plotly.js and typeset with MathJax. The rows use the palette of M.~Okabe and K.~Ito. Related tools by other authors are
 listed in the \type{README} file next to the app. Kosmos is a project by MechizedekWood. The guide and the code were written with Claude (Anthropic).
+
+Thank you to the friends who tried Kosmos and shared their feedback and suggestions. The operations on metric spaces were Kate's idea.
 
 \end{document}
