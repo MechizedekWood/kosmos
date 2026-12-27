@@ -1,61 +1,78 @@
 # Kosmos
 
-Type a metric, a norm, an inner product or a measure, and see its geometry.
+**One set, many spaces. See how a metric, a norm, an inner product or a measure shapes the space it is defined on.**
 
 **Open the app: https://mechizedekwood.github.io/kosmos/**
 
 ![The balls of the norm (|x1|^q + |x2|^q + |x3|^q)^(1/q) on R^3 as q moves from 0.5 to 8](docs/demo.gif)
 
-Kosmos is a graphing tool for students of analysis. You type a formula, and the picture follows while you type or move a slider. Every space starts with its definition in one sentence and the map that belongs to it, such as *d* : *X* × *X* → ℝ.
+## Why I made Kosmos
 
-## What it does
+When I first studied metric and normed spaces, I struggled to conceptualise the difference between two spaces that are defined over the same set but have different metrics or norms. In my mind the set *was* the space. ℝ² was the plane, and the plane looked the way it always had. The metric or norm was something extra that we attached to it afterwards, and it pertained only to notions such as convergence.
 
-### Metric spaces
+However, this is not how the definition reads. A metric space is a pair (*X*, *d*), and the metric is as much a part of the space as the set is. On its own, ℝ² is only a collection of points. It does not tell us which points are close to one another, how long a vector is, or what a ball looks like. All of this comes from the metric, and so if we change the metric then we change the space, even though not a single point has moved.
 
-- **Balls** on subsets of ℝ, ℝ², ℝ³ and ℂ, around a point *p* that you can move. Several metrics can share the axes. In ℝ³ the set *X* can be a solid, a surface such as a sphere, a curve or single points.
-- **Sets of numbers.** Next to every subset of ℝ a menu offers ℚ, ℝ ∖ ℚ, ℤ, ℕ, even and odd numbers, primes and intervals. You can see, for example, that every open ball with radius 1 in ℤ is a single point. Measure spaces and products have the same menu.
-- **Operations:** the product of two metric spaces, a quotient (gluing edges gives a cylinder, a torus, a Klein bottle and more), and the free product.
+I could repeat this definition long before I could picture it. Kosmos is the picture I was missing. It is mainly aimed at those who are trying to build intuition while studying these spaces, and it allows you to hold the set fixed, change the structure on top of it, and see the space change in front of you.
+
+## The same set, but not the same space
+
+Consider ℝ² with three different metrics. With the usual distance, the points within distance 1 of the origin form a disc. If we instead add up the horizontal and vertical distances, then they form a diamond, and if we keep only the larger of the two, they form a square. The set is ℝ² in all three cases, but the answer to "which points are near the origin?" is different each time.
+
+One might ask whether this difference matters, or whether it is only a matter of how we draw things. There are really two questions here, and it helped me to keep them apart.
+
+**Do the two metrics agree on what it means to converge?** The disc, the diamond and the square do. Inside each of them we can fit a smaller copy of the others, and so a sequence that converges in one of these spaces also converges in the other two. In the language of topology, the three metrics have the same open sets.
+
+**Do the two spaces have the same geometry?** Here the three metrics do not agree, since their distances, their balls and their shortest paths are different. Therefore the metric is about more than convergence: two spaces can agree on every limit and still look nothing alike.
+
+For other metrics even the first answer changes. In the discrete metric, every point is at distance 1 from every other point. The open ball of radius 1 is then a single point, and the only sequences that converge are those that eventually stop moving. It is still the same set ℝ², yet hardly anything we associate with the plane is left.
+
+## What changes when the structure changes
+
+The four parts of Kosmos all tell this story, each with a different kind of structure.
+
+### The metric decides what is near
+
+A metric assigns a distance to every pair of points, and with it we obtain balls, open sets and convergence. In Kosmos you write the metric yourself, on subsets of ℝ, ℝ², ℝ³ or ℂ, and several metrics can be drawn on the same set at once.
+
+The set still matters, of course, since a ball contains only points of the space. In ℤ with the usual distance, every open ball of radius 1 is a single point. On a sphere, we get one space if we measure in a straight line and another if we measure along the surface, although both have exactly the same points.
 
 ![Balls around the north pole of a sphere, measured in a straight line and along the surface](docs/space.png)
 
-### Normed spaces
+We can also build new spaces from old ones, as products, quotients and free products. In a quotient we glue points together, so that a flat sheet becomes a cylinder, a torus or a Klein bottle.
 
-- On ℝ, ℝ², ℝ³ and ℂ, and on spaces of functions such as C[a, b], C¹[a, b], C(ℝ) and L²(a, b).
-- Balls, the triangle inequality, scaling, the parallelogram law and nearest points.
+### The norm decides what is long
+
+In a vector space we can add and scale, and a norm is a length that respects both. Its unit ball determines the whole geometry, because every other ball is simply a scaled and shifted copy of it. Thus to see the unit ball is, in a sense, to see the space.
+
+On ℝ² and ℝ³ all norms agree on convergence, which is perhaps why the difference between them is so easy to overlook. This is no longer true once the vectors are functions. On C[0, 1], for example, the functions *xⁿ* tend to 0 if we measure the area under the graph, but not if we measure the greatest value, which is always 1. The set of functions is the same, and yet the two norms disagree on whether the sequence converges at all.
 
 ![Three norms of the difference of the same two functions](docs/functions.png)
 
-### Inner product spaces
+### The inner product decides what is perpendicular
 
-- On ℝ, ℝ² and ℂ, and on the same spaces of functions.
-- Balls and the parallelogram law. For functions also angle, projection and scaling in one picture, and the orthogonal complement of *u* with its general form.
+An inner product gives us length and, in addition, angle. It is tempting to think of a right angle as a property of the two vectors, but it depends on the inner product as well. The vectors (1, 1) and (1, −1) are orthogonal in the usual inner product, but not in ⟨*x*, *y*⟩ = *x*₁*y*₁ + 3*x*₂*y*₂. The same idea carries over to functions, where Kosmos shows angles, projections and orthogonal complements.
 
-### Measure spaces
+### The measure decides what is large
 
-- **Measure of a set** in ℝ, ℝ² or ℝ³: length, area, volume, densities, point masses, counting measures, the Cantor measure, probability distributions, or a measure you type. You also choose the σ-algebra. Measures can be positive or signed.
-- **Integral:** simple functions with *N* values approximate *f*, and their integrals are sums of rectangles. The same function with two measures gives two integrals, side by side.
-- **Limits:** the limit of the integrals next to the integral of the limit.
-- **Hahn and Jordan decomposition** of a signed measure. Hahn: paint a set and make its measure as large as you can, and you have found *P*. Jordan: watch *μ* come apart into μ⁺ and μ⁻, or fold together to |*μ*|, and drag a set *A* through the picture.
+A measure assigns a size to the sets in a space, and here too the set on its own does not tell us the answer. The interval [0, 2] has length 2, but it contains infinitely many points if we count them, and its size may be 0 if all of the mass sits somewhere else. Consequently, the integral of a function depends on the measure as much as it does on the function, and Kosmos draws the two side by side.
 
 ![One function integrated with length and with a counting measure](docs/integral.png)
 
+This part also covers σ-algebras, limits of integrals, and signed measures, which can take mass away as well as add it. For these, the Hahn decomposition splits the set into a positive and a negative part, and the Jordan decomposition splits the measure itself.
+
 ![A signed measure on the plane, split into the green set P and the pink set N, with a small set E that tests N](docs/hahn.png)
 
-### Everywhere
+## Intuition, not proof
 
-- **Real or complex scalars** wherever the space allows both.
-- **Counterexamples.** For norms and inner products the app searches for vectors that break an axiom and states them with numbers. If it finds none, that is not a proof, and the app says so.
-- **Examples** in every tab, a link to share your work, and pictures to save.
+Kosmos is meant to help you see what a definition says, and it does not replace the proof. When it finds vectors that break an axiom of a norm or an inner product, it shows them, and one counterexample is enough to settle the matter. When it finds none, however, nothing has been proved, since the axioms are statements about all vectors and a computer can only ever check finitely many.
 
-The [guide (PDF)](docs/guide.pdf) explains every picture, how to type formulas, and the limits of the numerical methods.
+The value of a picture is rather that it suggests what is true, and often why. The proof is then easier to find, because you know what you are trying to show.
 
-## Using it
+## Using Kosmos
 
-Open the link above, or download `index.html` and open it in a browser. Nothing has to be installed, but the page loads three libraries from the internet when it starts.
+Kosmos runs in the browser, at the link above. You can also download `index.html` and open it. There is nothing to install, but the page loads three libraries from the internet when it starts. The [guide (PDF)](docs/guide.pdf) explains every picture, how to type formulas, and the limits of the numerical methods.
 
-The code is in `index.html`, in readable form. There is no build step. Add `?selftest` to the address to run the built-in tests.
-
-This version was tested with scripts in Chromium. Safari, Firefox and physical phones have not been tested yet.
+The code is in `index.html` in readable form, and there is no build step. Add `?selftest` to the address to run the built-in tests. This version was tested with scripts in Chromium. Safari, Firefox and physical phones have not been tested yet.
 
 ## Related work
 
@@ -104,11 +121,13 @@ If your work belongs in this list, or is described wrongly, please open an issue
 
 ## Thanks
 
-Thank you to my friends who tried Kosmos and shared their feedback and suggestions. They made it better. The operations on metric spaces were Kate's idea.
+Thank you to my friends who tried Kosmos and shared their feedback and suggestions. It is better because of them. The operations on metric spaces were Kate's idea.
 
 ## How it was made
 
-[MechizedekWood](https://github.com/MechizedekWood) had the idea, set the requirements, and decided what the pictures should show. The code and the guide were written by Claude, an AI model made by Anthropic, to those instructions.
+I had the idea, set the requirements, and decided what the pictures should show. The code and the guide were written by Claude, an AI model made by Anthropic, to those instructions.
+
+[MechizedekWood](https://github.com/MechizedekWood)
 
 ## Licence
 
