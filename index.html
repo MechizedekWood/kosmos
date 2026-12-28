@@ -70,7 +70,9 @@ button:disabled { cursor: default; opacity: .45; }
 .types .name { font-size: 15.5px; font-weight: 600; } .types .brief { display: none; }
 .types .sym { font-family: var(--math); font-size: 17px; opacity: .85; }
 .types :focus-visible, .where :focus-visible { outline-color: #9cc4ff; outline-offset: -3px; }
-.where { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding: 4px 0 5px; color: #dfe6ec; }
+/* always a row of its own below the tabs, in every space and at every width */
+.where { flex: 1 0 100%; min-width: 0; min-height: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding: 5px 0 6px; color: #dfe6ec; }
+@media (min-width: 801px) and (max-width: 920px) { .where { gap: 6px 10px; } .where .seg button { padding: 5px 8px; } .where .spaces button { min-width: 36px; } .where .num { width: 50px; } .where .group { gap: 6px; } }
 .where .word { white-space: nowrap; } #setWord { font-family: var(--math); font-style: italic; font-size: 17px; }
 .where .seg { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.3); }
 .where .seg button { color: #dfe6ec; } .where .seg button + button { border-color: rgba(255,255,255,.25); }
@@ -162,14 +164,16 @@ input[type=range] { accent-color: var(--accent); height: 28px; margin: 0; }
 .lens { display: flex; gap: 4px; padding: 7px 14px 0; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); }
 .lens button { border: 0; border-bottom: 3px solid transparent; background: none; padding: 5px 11px 6px; min-height: 36px; color: var(--ink-2); white-space: nowrap; border-radius: 5px 5px 0 0; }
 .lens button:hover { background: var(--wash); color: var(--ink); } .lens button[aria-selected="true"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--accent); }
-.graphs { display: grid; grid-template-rows: minmax(0, 1.4fr) minmax(0, 1fr); min-width: 0; min-height: 0; position: relative; } .graphs.alone { grid-template-rows: minmax(0, 1fr); }
+.graphs { display: grid; grid-template-rows: minmax(0, 1.4fr) auto minmax(0, 1fr); min-width: 0; min-height: 0; position: relative; } .graphs.alone { grid-template-rows: minmax(0, 1fr) auto; }
+.graphs .gkey { grid-row: 2; grid-column: 1; padding: 0 14px 7px 52px; font-size: 13.5px; color: var(--ink-2); min-width: 0; } .legend li i { font-family: var(--math); font-size: 1.13em; }
+@media (max-width: 800px) { .graphs .gkey { padding: 0 10px 4px 40px; font-size: 13px; } }
 .graphs .gmain { grid-row: 1; grid-column: 1; }
-.cards { grid-row: 2; grid-column: 1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); min-height: 0; min-width: 0; border-top: 1px solid var(--line); }
+.cards { grid-row: 3; grid-column: 1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); min-height: 0; min-width: 0; border-top: 1px solid var(--line); }
 .card { display: grid; grid-template-rows: auto minmax(0, 1fr); min-width: 0; min-height: 0; } .card + .card { border-left: 1px solid var(--line); }
 .card-head { margin: 0; padding: 7px 12px 2px; font-size: 13px; line-height: 1.35; color: var(--ink-2); border-top: 3px solid var(--c); } .card-head b { font-size: 15px; color: var(--ink); font-variant-numeric: tabular-nums; } .card-head b:not(:empty) + span { margin-left: 4px; }
 .gview { cursor: crosshair; } .marks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .at { position: absolute; top: 8px; pointer-events: none; font-size: 12.5px; line-height: 1.4; padding: 2px 8px; border-radius: 5px; background: var(--ink); color: #fff; white-space: nowrap; font-variant-numeric: tabular-nums; } .gcard .at { top: 2px; }
-.gview .zoomers { top: 12px; right: 74px; }
+.gview .zoomers { top: 12px; right: 30px; }
 .chip { position: absolute; left: 60px; top: 12px; border: 1px solid var(--line-2); border-radius: 7px; background: var(--paper); padding: 4px 11px; min-height: 32px; z-index: 2; } .chip:hover { border-color: var(--ink-3); }
 .solid { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-width: 0; min-height: 0; }
 .vec.three .entry { align-items: start; } .vec.three .swatch { margin-top: 9px; } .vec.three .lead { line-height: 32px; } .co { display: grid; gap: 1px; flex: 1 1 0; min-width: 0; max-width: 104px; } .co .num { width: 100%; } .co input[type=range] { width: 100%; min-width: 0; margin: 0; height: 24px; } .co input[type=range]:disabled { opacity: .35; }
@@ -272,7 +276,7 @@ dialog::backdrop { background: rgba(24,36,48,.45); }
 /* ---------- operations on metric spaces ---------- */
 .ops, .op-sheet, .op-ctl, .op-read, .op-where, .mt-where { display: none; } .kind-m .mt-where, .kind-o .mt-where { display: flex; }
 .kind-o .rows, .kind-o .addbar, .kind-o .inspect, .kind-o .panels, .kind-o .graphs, .kind-o .solid, .kind-o .lens, .kind-o #readout, .kind-o #status,
-.kind-o #lamGroup, .kind-o #lensHint, .kind-o #pGroup, .kind-o #layoutGroup, .kind-o #cmpGroup, .kind-o .where .group:not(.op-where):not(.mt-where) { display: none !important; }
+.kind-o #lamGroup, .kind-o #perpGroup, .kind-o #lensHint, .kind-o #pGroup, .kind-o #layoutGroup, .kind-o #cmpGroup, .kind-o .where .group:not(.op-where):not(.mt-where) { display: none !important; }
 .kind-o .op-where, .kind-o .op-ctl { display: flex; } .kind-o .op-sheet { display: block; } .kind-o .op-read { display: grid; }
 .where .op-where .seg button, .where .mt-where .seg button { font-size: 14px; } .op-where .sign { font-family: var(--math); font-size: 15.5px; margin-left: 7px; opacity: .8; }
 .kind-o .ops { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; min-width: 0; min-height: 0; }
@@ -327,7 +331,7 @@ dialog::backdrop { background: rgba(24,36,48,.45); }
   .lens { padding: 2px 6px 0; } .lens button { padding: 5px 9px 6px; min-height: 40px; }
   .boards.two { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); } .boards.two .panels { border-left: 0; border-top: 1px solid var(--line); }
   .cards.many { grid-auto-columns: minmax(82%, 1fr); overflow-x: auto; overscroll-behavior-x: contain; } .card-head { padding: 5px 10px 1px; font-size: 12.5px; }
-  .gview .zoomers { right: 52px; } .chip { left: 46px; }
+  .gview .zoomers { right: 20px; } .chip { left: 46px; }
   .vec .num { width: 84px; } .pick { grid-template-columns: 8.4em auto auto minmax(0, 1fr); }
   .work { display: block; }
   .stage { position: absolute; inset: 0 0 var(--sheet, 56px) 0; }
@@ -376,7 +380,7 @@ dialog::backdrop { background: rgba(24,36,48,.45); }
 .kind-u .ops { grid-template-rows: auto minmax(0, 1fr) auto; } .ms-head[hidden] { display: none; }
 .kind-u .ops > .op-views { grid-row: 2; } .kind-u .ops > .panel-foot { grid-row: 3; } .kind-u .ops > .panel-foot[hidden] { display: none; }
 .ms-head { border-bottom: 1px solid var(--line); }
-.ms-phone { display: none; } .ms-def { flex: none; color: var(--ink); font-size: 17px; padding: 2px 0; } .ms-words { min-width: 0; } .ms-lead { display: flex; align-items: center; gap: 6px 22px; margin: 0; padding: 7px 14px 8px; font-size: 14px; color: var(--ink-2); background: var(--wash, #F7F9FA); min-height: 2.6em; }
+.ms-phone { display: none; } .ms-def { flex: none; color: var(--ink); font-size: 17px; padding: 2px 0; } .ms-lead { display: flex; align-items: center; justify-content: center; margin: 0; padding: 7px 14px 8px; font-size: 14px; color: var(--ink-2); background: var(--wash, #F7F9FA); min-height: 2.6em; }
 .ms-plain .controls, .ms-plain .below { display: none; }
 /* the menu of measures */
 .ms-select { flex: 1 1 auto; min-width: 0; width: 100%; border: 1px solid var(--line-2); border-radius: 6px; background: var(--paper); min-height: 34px; padding: 4px 8px; } .ms-select:hover { border-color: var(--ink-3); }
@@ -412,11 +416,10 @@ dialog::backdrop { background: rgba(24,36,48,.45); }
 @media (max-width: 800px) {
   .types { gap: 3px; } .types .name { font-size: 12.8px; letter-spacing: -.01em; } .types button { padding-left: 3px; padding-right: 3px; }
   .kind-u .where { flex-wrap: wrap; gap: 6px; } .where .ms-where { flex: 1 1 100%; gap: 6px; } .ms-where .seg { flex: 1 1 auto; } .ms-where .seg button { flex: 1; min-height: 38px; white-space: nowrap; padding-left: 8px; padding-right: 8px; } .ms-where .sign { display: none; } .ms-where .dims { flex: 0 0 auto; }
-  .kind-u .ms-head { display: none; } .kind-u .ops > .panel-foot.ms-spare { display: none; } .op-read .ms-line { white-space: nowrap; line-height: 1.6; } .ms-phone { display: block; }
+  .kind-u .ms-head { display: none; } .kind-u .ops > .panel-foot.ms-spare { display: none; } .op-read .ms-line { white-space: nowrap; line-height: 1.6; } .ms-phone { display: block; margin: 0; padding: 12px 14px 0; overflow-x: auto; }
   .ms-play { min-height: 38px; } .ms-calc { padding: 8px 10px; } .ms-row { padding: 10px 2px 10px 11px; } .ms-num b { font-size: 24px; } .ms-set { font-size: 18.5px; } .ms-picks button { min-height: 38px; padding: 4px 9px; } .ms-wide input[type=range] { width: 170px; } .ms-line { font-size: 14px; }
 }
 @media (min-width: 801px) and (max-height: 720px) { .kind-u .op-read .ms-line { white-space: nowrap; } .kind-u .ms-lead { font-size: 13px; padding: 5px 14px 6px; min-height: 0; } }
-@media (min-width: 801px) and (max-width: 1240px) { .kind-u .ms-words { display: none; } .kind-u .ms-lead .ms-def { font-size: 14px; } .ms-phone { display: block; } }
 .ms-def2 { display: block; margin-bottom: 6px; overflow-x: auto; } @media (min-width: 801px) { .ms-def2 { display: none; } }
 
 /* headings above the two graphs of Limits */
@@ -566,6 +569,13 @@ dialog::backdrop { background: rgba(24,36,48,.45); }
           <input type="range" id="lamArg" min="-3.14" max="3.14" step="0.01" value="0">
           <output id="lamOut" class="out"></output>
         </div>
+        <div class="group" id="perpGroup" hidden><span><span class="wide">Other functions</span><span class="slim">Others</span> in <i class="math">u</i><sup>⊥</sup></span>
+          <div class="seg" role="group" aria-label="Other functions orthogonal to u">
+            <button type="button" data-others="" aria-pressed="true">Hide</button>
+            <button type="button" data-others="1" aria-pressed="false">Show</button>
+          </div>
+          <span class="hint" id="perpHint" hidden>Click one to choose it.</span>
+        </div>
         <span class="hint" id="lensHint" hidden></span>
         <div class="group ctl-more" id="pGroup">
           <span><span class="math">p</span> =</span>
@@ -651,7 +661,7 @@ const WARN = {
 
 /* The two vectors u and v and what is built from them. They are always labelled in
    the picture as well, so that colour is never the only clue. */
-const VEC = { u: '#7B2D8E', v: '#8A5A00', w: '#1C2733', x: '#4A5AA8' }, PERP = '#00876A';
+const VEC = { u: '#7B2D8E', v: '#8A5A00', w: '#1C2733', x: '#4A5AA8' }, PERP = '#006A50', PERP_LIGHT = '#79C7AF';
 
 const INK = { strong: '#1C2733', mid: '#566373', faint: '#8A96A3', line: '#DDE3E9', grid: '#E9EDF1', out: '#E4E8EC' };
 
@@ -775,7 +785,7 @@ function defaultWorkspace(mode) {
      named functions 0, u, v or a point c of the plane they span. */
   Object.assign(ws, S.type === 'n' ? { fn: { space: 'C', a: 0, b: 1 }, u: 'sin(pi*x)', v: 'x/2', r: 0.5 } : { fn: { space: 'C', a: -Math.PI, b: Math.PI }, u: 'x', v: 'sin(x)', r: 2 },
     /* gx: the part of ℝ shown in the graphs, for functions on the whole line */
-    { pat: 'u', qat: 'v', members: false, graph3: true, gx: null, view: { x: [-1.2, 2], y: [-0.8, 1.6], fit: true } });
+    { pat: 'u', qat: 'v', members: false, others: false, chose: null, graph3: true, gx: null, view: { x: [-1.2, 2], y: [-0.8, 1.6], fit: true } });
   if (S.type === 'i') { ws.view = { x: [-3, 5], y: [-2, 4], fit: true }; ws.lam = [1, 0]; }
   return ws;
 }
@@ -865,7 +875,7 @@ function sanitizeState(raw) {
     if (S.key !== 'f') return Object.assign(base, { u: vec(src.u, d.u), v: vec(src.v, d.v) });
     const F = isObj(src.fn) ? src.fn : {}, text = (t, e) => (typeof t === 'string' ? t.slice(0, LIMITS.expr + 1) : e), at = (q, e) => (['0', 'u', 'v'].includes(q) ? q : Array.isArray(q) && q.length === 2 && q.every((c) => typeof c === 'number' && isFinite(c) && Math.abs(c) < 1e6) ? q.slice() : e);
     let a = num(F.a, 0, -1e4, 1e4), b = num(F.b, 1, -1e4, 1e4); if (!(b - a > 1e-3)) { a = d.fn.a; b = d.fn.b; }
-    return Object.assign(base, { u: text(src.u, d.u), v: text(src.v, d.v), fn: { space: one(Object.keys(FN_SPACES), F.space, 'C'), a, b }, pat: at(src.pat, 'u'), qat: at(src.qat, 'v'), members: src.members === true, graph3: src.graph3 !== false, gx: pair(src.gx, null),
+    return Object.assign(base, { u: text(src.u, d.u), v: text(src.v, d.v), fn: { space: one(Object.keys(FN_SPACES), F.space, 'C'), a, b }, pat: at(src.pat, 'u'), qat: at(src.qat, 'v'), members: src.members === true, others: src.others === true, chose: src.chose && typeof src.chose.own === 'string' && typeof src.chose.pick === 'string' ? { own: text(src.chose.own, d.v), pick: text(src.chose.pick, '') } : null, graph3: src.graph3 !== false, gx: pair(src.gx, null),
       layout: one(['graph', 'plan', '3d', 'both'], src.layout, null) });
   };
   const spaces = {}; for (const m of MODES) spaces[m] = space(raw.spaces[m], m);
@@ -3198,6 +3208,8 @@ function createCore(mathLib) {
     out.points = [...new Set([].concat(...[...out.forms.values()].map((F) => F.points)))].sort((a, b) => a - b);
     out.vec = {}; out.vecErr = {};
     for (const n of ['u', 'v']) { try { out.vec[n] = makeFunction(ws[n], defs, inherit); } catch (err) { out.vecErr[n] = explainSyntax(err, ws[n]).message; } }
+    /* the v that was typed, if another function was chosen in its place */
+    if (ws.chose && ws.chose.pick === ws.v) { try { out.vec.o = makeFunction(ws.chose.own, defs, inherit); } catch (err) { /* then only the others are offered */ } }
     return out;
   }
 
@@ -4508,9 +4520,9 @@ function over3D(O, floor, hi, data) {
   for (const L of O.lines) line(L.pts.map((q) => q[0]), L.pts.map((q) => q[1]), L.pts.map(() => floor), L.color, 3, L.dash ? 'dash' : 'solid');
   for (const A of O.arrows) {
     line([A.a[0], A.b[0]], [A.a[1], A.b[1]], [floor, floor], A.color, A.dash ? 3 : 7, A.dash ? 'dash' : 'solid');
-    const up = A.stem === undefined ? null : clamp(A.stem, floor, hi); if (up === null || !A.text) continue;
+    const up = A.stem === undefined ? null : clamp(A.stem, floor, hi); if (up === null || !A.name) continue;
     line([A.b[0], A.b[0]], [A.b[1], A.b[1]], [floor, up], A.color, 4, 'dot');
-    data.push(Object.assign({}, off, { type: 'scatter3d', mode: 'markers+text', x: [A.b[0]], y: [A.b[1]], z: [up], marker: { size: 5, color: A.color }, text: [A.text], textposition: 'top center', textfont: { size: 14, color: A.color } }));
+    data.push(Object.assign({}, off, { type: 'scatter3d', mode: 'markers', x: [A.b[0]], y: [A.b[1]], z: [up], marker: { size: 5, color: A.color } }));
   }
   for (const D of O.dots) data.push(Object.assign({}, off, { type: 'scatter3d', mode: D.text ? 'markers+text' : 'markers', x: [D.at[0]], y: [D.at[1]], z: [D.stem === undefined ? floor : clamp(D.stem, floor, hi)], marker: { size: 5, color: D.color }, text: [D.text || ''], textposition: 'top center', textfont: { size: 14, color: D.color } }));
 }
@@ -4545,16 +4557,8 @@ function form3D(Q, zr, data, name) {
 
 /* ---------- graphs of functions ---------- */
 
-const marginG = () => (coarse() ? { l: 40, r: 46, t: 10, b: 26 } : { l: 52, r: 66, t: 14, b: 28 });
+const marginG = () => (coarse() ? { l: 40, r: 16, t: 10, b: 26 } : { l: 52, r: 22, t: 14, b: 28 });
 function niceRange(lo, hi) { if (!(hi > lo)) { const m = Math.abs(hi) || 1; lo -= m / 2; hi += m / 2; } const s = hi - lo; return [lo - 0.07 * s, hi + 0.09 * s]; }
-
-/* Names at the right end of the curves, pushed apart if they would touch. */
-function endLabels(list, yr, h, ann) {
-  const gap = 17, px = (y) => (yr[1] - y) / (yr[1] - yr[0]) * h, a = list.map((q) => Object.assign({ want: clamp(px(q.y), 4, h - 4) }, q)).sort((p, q) => p.want - q.want);
-  let last = -1e9; for (const q of a) { q.at = Math.max(q.want, last + gap); last = q.at; } let over = a.length ? a[a.length - 1].at - (h - 2) : 0;
-  for (let k = a.length - 1; k >= 0 && over > 0; k--) { a[k].at -= over; over = k ? Math.max(0, gap - (a[k].at - a[k - 1].at)) : 0; }
-  for (const q of a) ann.push({ xref: 'paper', x: 1, xanchor: 'left', xshift: 6, yref: 'y', y: yr[1] - q.want / h * (yr[1] - yr[0]), yshift: q.want - q.at, text: labelHtml(q.text), showarrow: false, font: LABEL(q.color) });
-}
 
 /* D: { x: [lo, hi], xs, curves: [{ re, im, color, text, dash, width }], tube: { lo, hi, color,
    closed }, samples: [{ re, im }], fill: { a, b, color }, gaps: [{ x, y0, y1, color, text }] } */
@@ -4568,7 +4572,7 @@ function figureGraph(D, W, H, exporting) {
   for (const f of D.fills || []) data.push(line({ x: xs.concat(back), y: arr(f.a).concat(rev(f.b)), fill: 'toself', fillcolor: rgba(f.color, 0.22), line: { width: 0 } }));
   /* thin vertical lines: the gap between two graphs at many places */
   if (D.hair && !D.hair.p.im && !D.hair.q.im) { const x = [], y = []; for (const k of D.hair.k) { x.push(xs[k], xs[k], null); y.push(D.hair.p.re[k], D.hair.q.re[k], null); } data.push(line({ x, y, line: { color: 'rgba(60,75,90,0.34)', width: 1.1 } })); }
-  for (const s of D.samples || []) data.push(line({ x: xs, y: arr(s.re), line: { color: rgba(s.color, 0.55), width: 1.2, simplify: false } }));
+  for (const s of D.samples || []) data.push(line({ x: xs, y: arr(s.re), line: { color: s.pick ? s.color : rgba(s.color, 0.55), width: s.pick ? 2 : 1.2, simplify: false } }));
   for (const c of D.curves) {
     data.push(line({ x: xs, y: arr(c.re), line: { color: c.color, width: c.width || 3, dash: c.dash || 'solid', simplify: false } }));
     if (c.im) data.push(line({ x: xs, y: arr(c.im), line: { color: c.color, width: (c.width || 3) * 0.75, dash: '3px,4px', simplify: false } }));
@@ -4577,7 +4581,6 @@ function figureGraph(D, W, H, exporting) {
     data.push(line({ x: [g.x, g.x], y: [g.y0, g.y1], mode: 'lines+markers', line: { color: g.color, width: 3.4 }, marker: { size: 8, color: g.color, line: { color: '#fff', width: 1.2 } } }));
     if (g.text) { const right = (g.x - D.x[0]) / (D.x[1] - D.x[0]) > 0.7; ann.push({ x: g.x, y: (g.y0 + g.y1) / 2, text: g.text, showarrow: false, xanchor: right ? 'right' : 'left', xshift: right ? -9 : 9, font: { size: 13, color: INK.strong }, bgcolor: 'rgba(255,255,255,0.86)', bordercolor: g.color, borderwidth: 1, borderpad: 3 }); }
   }
-  endLabels(D.curves.filter((c) => c.text).map((c) => { let k = c.re.length - 1; while (k > 0 && !isFinite(c.re[k])) k--; return { y: c.re[k], text: c.text + (c.im ? ' (Re)' : ''), color: c.color }; }), D.yr, h, ann);
   if (D.title) ann.push({ xref: 'paper', yref: 'paper', x: 0, y: 1, xanchor: 'left', yanchor: 'top', xshift: 8, yshift: -4, text: D.title, showarrow: false, font: { size: 13, color: INK.strong }, bgcolor: 'rgba(255,255,255,0.86)', borderpad: 2 });
   const ax = axisBase(coarse() ? 11 : 12), layout = { width: W, height: H, margin: Object.assign({ pad: 0 }, M), paper_bgcolor: exporting ? '#fff' : 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', font: { family: SANS, size: 12, color: INK.strong }, showlegend: false, hovermode: false, dragmode: false, annotations: ann, shapes: D.shapes || [],
     xaxis: Object.assign({}, ax, { range: D.x, title: { text: D.axis === false ? '' : '<i>x</i>', standoff: 2, font: { size: 13 } } }, D.ticks || {}), yaxis: Object.assign({}, ax, { range: D.yr, zeroline: true, zerolinecolor: '#B9C3CC', zerolinewidth: 1.2, nticks: Math.max(3, Math.round(h / 45)) }) };
@@ -4612,10 +4615,9 @@ function figureGraph3(D, W, H, exporting) {
     data.push(Object.assign({}, off, { type: 'surface', x: X, y: Y, z: Z, surfacecolor: X, showscale: false, opacity: 0.3, colorscale: [[0, D.pipe.color], [1, D.pipe.color]], lighting: { ambient: 0.85, diffuse: 0.35, specular: 0.05 }, contours: { x: { highlight: false }, y: { highlight: false }, z: { highlight: false } } }));
   }
   data.push(Object.assign({}, off, { type: 'scatter3d', mode: 'lines', x: [xs[0], xs[xs.length - 1]], y: [0, 0], z: [0, 0], line: { color: '#9AA6B1', width: 3 } }));
-  for (const s of D.samples || []) data.push(Object.assign({}, off, { type: 'scatter3d', mode: 'lines', x: xs, y: part(s.re), z: part(s.im), line: { color: rgba(s.color, 0.6), width: 2 } }));
+  for (const s of D.samples || []) data.push(Object.assign({}, off, { type: 'scatter3d', mode: 'lines', x: xs, y: part(s.re), z: part(s.im), line: { color: s.pick ? s.color : rgba(s.color, 0.6), width: s.pick ? 4 : 2 } }, s.pick ? { hoverinfo: 'none', meta: D.picks.indexOf(s) } : {}));
   for (const c of D.curves) {
     data.push(Object.assign({}, off, { type: 'scatter3d', mode: 'lines', x: xs, y: part(c.re), z: part(c.im), line: { color: c.color, width: c.dash ? 4 : 7, dash: c.dash ? 'dash' : 'solid' } }));
-    if (c.text) data.push(Object.assign({}, off, { type: 'scatter3d', mode: 'text', x: [xs[xs.length - 1]], y: [c.re[xs.length - 1]], z: [c.im ? c.im[xs.length - 1] : 0], text: [c.text], textposition: 'middle right', textfont: { size: 15, color: c.color } }));
   }
   if (D.hair) { const x = [], y = [], z = [], P = D.hair.p, Q = D.hair.q, at = (v, k) => (v ? v[k] : 0); for (const k of D.hair.k) { x.push(xs[k], xs[k], null); y.push(P.re[k], Q.re[k], null); z.push(at(P.im, k), at(Q.im, k), null); } data.push(Object.assign({}, off, { type: 'scatter3d', mode: 'lines', x, y, z, line: { color: '#A3AEB9', width: 2 } })); }
   for (const g of D.gaps3 || []) data.push(Object.assign({}, off, { type: 'scatter3d', mode: 'lines+markers', x: [g.x, g.x], y: [g.a[0], g.b[0]], z: [g.a[1], g.b[1]], line: { color: g.color, width: 7 }, marker: { size: 4, color: g.color } }));
@@ -4624,6 +4626,35 @@ function figureGraph3(D, W, H, exporting) {
     scene: { uirevision: 'graph' + D.stamp, dragmode: 'turntable', camera: D.camera || { eye: { x: -0.95, y: -2.05, z: 0.85 }, up: { x: 0, y: 0, z: 1 }, center: { x: 0, y: 0, z: -0.08 } }, aspectmode: 'manual', aspectratio: { x: clamp(W / H, 1.7, 2.3), y: 0.9, z: 0.9 },   // long and flat in a wide pane
       xaxis: Object.assign({}, ax, { range: D.x, title: { text: 'x' } }), yaxis: Object.assign({}, ax, { range: [-m, m], title: { text: 'Re' } }), zaxis: Object.assign({}, ax, { range: [-m, m], title: { text: 'Im' } }) } } };
 }
+
+/* ---------- the key: which colour is which vector or function ----------
+   The names stand below the picture and not in it. An entry is [mark, colour, name]. */
+/* true if the arrow q is hidden completely by arrows of the list that lie on it */
+function hidden(q, list) {
+  const d = q.b.map((c, k) => c - q.a[k]), n = Math.hypot(...d); let end = 0; if (q.dash || !(n > 0)) return false;
+  const on = (x) => { const e = x.map((c, k) => c - q.a[k]), t = e.reduce((s, c, k) => s + c * d[k], 0) / (n * n); return Math.hypot(...e.map((c, k) => c - t * d[k])) < 1e-6 * n ? t : NaN; };
+  for (const [a, b] of list.filter((r) => !r.dash).map((r) => [on(r.a), on(r.b)]).filter((t) => t[0] === t[0] && t[1] === t[1]).map((t) => t.sort((x, y) => x - y)).sort((x, y) => x[0] - y[0])) if (a < end + 1e-6) end = Math.max(end, b); return end > 1 - 1e-6;
+}
+
+const Key = {
+  add(list, kind, color, text) {
+    if (!text) return; const old = list.find((q) => q[1] === color && q[2] === text); if (!old) list.push([kind, color, text]); else if (kind === 'vec') old[0] = kind;
+  },
+  /* arrows and points: the plane, and space */
+  plane(N) {
+    const L = [], S = Scene; if (!N) return L; if (N.label && S.E.fn) this.add(L, 'pnt', INK.strong, N.label.p);
+    for (const q of N.arrows) this.add(L, q.dash ? 'vecD' : 'vec', q.color, q.text); for (const q of N.dots || []) if (S.named(q)) this.add(L, q.hollow ? 'ring' : 'pnt', q.color, q.text);
+    for (const r of N.rays || []) this.add(L, 'curve', r.color, r.name); if (N.lineName) this.add(L, 'curve', N.line, N.lineName); return L;
+  },
+  /* the graphs of functions */
+  graphs(N) { const L = []; for (const q of N.fns) if (q.x) this.add(L, q.dash ? 'dots' : 'curve', q.color, q.key || q.text); if (N.family && N.family.length && Store.ws.others) L.push(['fine', PERP_LIGHT, 'other functions in u^⊥']); return L; },
+  /* the vectors, then the ball and the sphere that belong to the picture */
+  aux(N) { const L = []; if (N.form) return L; L.push(['disc', Scene.A.color, (N.title || 'the ball').replace(/<[^>]+>/g, '')]); if ((N.spheres || []).length) L.push(['rimO', mix(Scene.A.color, '#000000', 0.35), 'the sphere of radius ‖v‖ around u']); return L; },
+  mark: { vec: 1, vecD: 1, pnt: 1, ring: 1, fine: 1 },
+  /* names in italics, as in the formulas */
+  text(t) { return t.split(/([uvwpqxzλ](?![a-zA-Z]))/).flatMap((s, k) => (k % 2 ? [el('i', { text: s })] : s.split('^⊥').flatMap((r, m) => (m ? [el('sup', { text: '⊥' }), r] : [r])))); },
+  html(L) { return L.map(([k, c, t]) => '<span style="color:' + c + '">' + (k === 'pnt' ? '●' : k === 'ring' ? '○' : '■') + '</span> ' + labelHtml(t)).join('    '); }
+};
 
 /* Balls in ℝ³ as solids, with arrows, lines and points. All axes have the same scale. */
 function coneMesh(b, d, len, rad) {
@@ -4659,8 +4690,7 @@ function figureSolid(D, W, H, exporting) {
     const l = Math.hypot(A.b[0] - A.a[0], A.b[1] - A.a[1], A.b[2] - A.a[2]), d = A.b.map((q, k) => (q - A.a[k]) / l), h = A.dash ? 0 : Math.min(0.1 * L, 0.45 * l);
     seg(A.a, A.b.map((q, k) => q - 0.8 * h * d[k]), A.color, A.dash ? 4 : 8, A.dash ? 'dash' : 'solid');
     if (h) data.push(Object.assign({}, off, { type: 'mesh3d', color: A.color, flatshading: false, lighting: flat }, coneMesh(A.b, d, h, 0.36 * h)));
-    if (A.foot && A.text) drop(A.b, A.color);
-    if (A.text) word(A.mid ? A.a.map((q, k) => (q + A.b[k]) / 2) : A.b.map((q, k) => q + 0.09 * L * d[k]), A.text, A.color, A.mid ? 12 : 0);
+    if (A.foot) drop(A.b, A.color);
   }
   for (const P of D.dots) { data.push(Object.assign({}, off, { type: 'scatter3d', mode: 'markers', x: [P.at[0]], y: [P.at[1]], z: [P.at[2]], marker: { size: P.size, color: P.hollow ? '#fff' : P.color, line: { color: P.hollow ? P.color : '#fff', width: P.hollow ? 3 : 1 } } })); if (P.text) word(P.at, P.text, P.color, P.text === 'p' || P.text.length > 1 ? 15 : -15); }
   data.push(Object.assign({}, off, { type: 'scatter3d', mode: 'markers', x: [-L, L], y: [-L, L], z: [-L, L], marker: { size: 0.1, color: 'rgba(0,0,0,0)' } }));
@@ -5217,10 +5247,11 @@ class Panel {
     /* The text below the plots changes their height, and a new height means new samples.
        So that this comes to an end, the text area never shrinks on its own account. */
     const area = this.legend.parentNode; area.style.minHeight = App.still || (Store.dim === 2 && this.wantsFull) ? area.offsetHeight + 'px' : '';
-    const D = this.data, one = Store.dim === 1, items = [], has = (f) => this.layers.some((L) => L.flags[f]);
+    const D = this.data, one = Store.dim === 1, N = Store.type === 'm' ? null : Scene.now, items = msg ? [] : Key.plane(N), has = (f) => this.layers.some((L) => L.flags[f]);
     if (!msg && this.layers.length) {
-      for (const L of this.layers) items.push([one ? 'curve' : 'disc', L.color, dName(L) + ' = ' + L.label]);
-      items.push([(one ? 'end' : 'rim') + (D.closed ? 'C' : 'O'), INK.mid, Store.type !== 'm' ? (D.closed ? 'the boundary belongs to the ball' : 'the boundary does not belong to the ball') : D.closed ? 'edge f = r belongs to the ball' : 'edge f = r does not belong to the ball']);
+      if (N && !N.all) items.push(...Key.aux(N)); else for (const L of this.layers) items.push([one ? 'curve' : 'disc', L.color, dName(L) + ' = ' + L.label]);
+      if (!N || N.all) items.push([(one ? 'end' : 'rim') + (D.closed ? 'C' : 'O'), INK.mid, Store.type !== 'm' ? (D.closed ? 'the boundary belongs to the ball' : 'the boundary does not belong to the ball') : D.closed ? 'edge f = r belongs to the ball' : 'edge f = r does not belong to the ball']);
+      if (N && !one && N.spheres.some((s) => s.thin)) items.push(['rimT', rgba(this.layers[0].color, 0.85), 'the unit sphere around 0']);
       if (one ? !fullLine(D.comps) : D.outside) items.push(['out', INK.out, 'outside X']);
       if (one) for (const [k, t] of [['Q', 'dotted: only rational x belong to X'], ['I', 'dotted: only irrational x belong to X'], ['Z', 'dotted: single numbers, too close to be told apart here']]) if (D.comps.some((q) => q.dense === k)) items.push(['dots', INK.mid, t]);
       if (has('neg')) items.push(['neg', WARN.neg, 'negative values']);
@@ -5232,7 +5263,7 @@ class Panel {
       if (this.layers.some((L) => L.heights.cut || L.heights.lo < App.heights.lo) && !(one && Store.ws.view.y)) items.push(['cut', INK.mid, 'very low values lie below the picture']);
     }
     const sig = JSON.stringify(items);
-    if (sig !== this._leg) { this._leg = sig; this.legend.replaceChildren(...items.map(([k, c, t]) => el('li', {}, legendSwatch(k, c), t))); }
+    if (sig !== this._leg) { this._leg = sig; this.legend.replaceChildren(...items.map(legendItem)); }
     if (Store.type !== 'm') { this.obs.hidden = true; return; }   // the rows say what was found
     const settled = one || !this.wantsFull, text = msg || !this.layers.length ? '' : settled ? observe(this.layers, one) : this.obs.firstChild.textContent;
     if (this.obs.firstChild.textContent !== text) this.obs.firstChild.textContent = text;
@@ -5244,9 +5275,12 @@ class Panel {
 function fullLine(comps) { return comps.length === 1 && comps[0].loEdge && comps[0].hiEdge; }
 function rowLabel(row) { const t = row.text.trim(); return t ? (t.length > 46 ? t.slice(0, 44) + '…' : t) : 'empty row'; }
 
+/* a name of a vector is set in italics; every other text is plain */
+function legendItem([k, c, t]) { return el('li', {}, legendSwatch(k, c), Store.type === 'n' || Store.type === 'i' ? el('span', {}, k === 'disc' && t.includes(' = ') ? t : Key.text(t)) : t); }
 function legendSwatch(kind, c) {
   const L = (y, o) => ['line', Object.assign({ x1: 1, x2: 23, y1: y, y2: y, stroke: c, 'stroke-width': 2.4 }, o)], box = (fill, o) => ['rect', Object.assign({ x: 1, y: 1, width: 22, height: 12, rx: 2, fill }, o)];
   const map = {
+    vec: [L(7, { x2: 15, 'stroke-width': 2.8 }), ['path', { d: 'M14 2l9 5-9 5z', fill: c }]], vecD: [L(7, { 'stroke-dasharray': '5 3' })], pnt: [['circle', { cx: 12, cy: 7, r: 5, fill: c }]], ring: [['circle', { cx: 12, cy: 7, r: 4.4, fill: '#fff', stroke: c, 'stroke-width': 2 }]], fine: [L(7, { 'stroke-width': 2 })], rimT: [L(7, { 'stroke-width': 1.6, 'stroke-dasharray': '4 3' })],
     curve: [L(7, { 'stroke-width': 3.4 })], disc: [['circle', { cx: 12, cy: 7, r: 5.6, fill: rgba(c, 0.5), stroke: c, 'stroke-width': 1.8 }]],
     endO: [L(7, { x2: 15, 'stroke-width': 3 }), ['circle', { cx: 16, cy: 7, r: 4, fill: '#fff', stroke: c, 'stroke-width': 2 }]], endC: [L(7, { x2: 15, 'stroke-width': 3 }), ['circle', { cx: 16, cy: 7, r: 4.6, fill: c }]],
     dots: [L(7, { 'stroke-width': 4, 'stroke-dasharray': '2.5 2.5' })], rimO: [L(7, { 'stroke-width': 3, 'stroke-dasharray': '6 3.500' })], rimC: [L(7, { 'stroke-width': 3 })],
@@ -5497,7 +5531,7 @@ const Scene = {
     if (!this.E.fn) {
       const moved = ws.p.some((c) => c !== 0) || ws.r !== 1;
       return { all: true, p: ws.p, r: ws.r, arrows: [], spheres: moved ? all.map((g) => ({ c: this.E.zero, rho: 1, f: g, thin: true })) : [], dots: ws.p.some((c) => c !== 0) ? [{ x: this.E.zero, color: INK.mid, text: '0', size: 7 }] : [], fns: [],
-        say: broken ? [odd] : [{ text: 'Every ball is the unit ball, moved to p and stretched by the factor r: B(p, r) = p + r·B(0, 1).' + (!moved ? ' Move p or change r to see it.' : Store.dim === 1 ? '' : Store.solid ? ' The dotted lines mark the unit sphere around 0.' : ' The thin dashed line is the unit sphere around 0.') }].concat(this.K === 'C' && !Store.fn ? [{ text: 'With complex scalars the unit ball has to be a disc, because ‖λz‖ = ‖z‖ for every λ with |λ| = 1.' }] : []) };
+        say: broken ? [odd] : [] };
     }
     const p = this.point(ws.pat), q = this.point(ws.qat), d = this.sub(q, p), P = 'p = ' + this.pointName(ws.pat), Q = 'q = ' + this.pointName(ws.qat), dots = [];
     for (const [n, x, c] of [['0', this.E.zero, INK.mid], ['u', u, VEC.u], ['v', v, VEC.v]]) if (n !== ws.pat && n !== ws.qat) dots.push({ x, color: c, text: n, size: 8, hollow: true });
@@ -5506,7 +5540,7 @@ const Scene = {
     else if (isFinite(dist)) say.push({ text: 'q is ' + (inside ? 'in' : 'not in') + ' the ' + (ws.closed ? 'closed' : 'open') + ' ball B(p, r), because ‖q − p‖ = ' + fmtN(dist) + (inside ? (ws.closed ? ' ≤ ' : ' < ') : (ws.closed ? ' > ' : ' ≥ ')) + fmtN(ws.r) + '.' });
     if (broken) say.push(odd); else if (f.tube) say.push({ text: 'For this norm the ball is a tube around the graph of p: a function is in the closed ball exactly when its graph stays in the tube.' }); else say.push({ text: (f.usesD ? 'This ball is not just a tube around the graph of p, because the norm also measures the slope of q − p.' : f.atoms.every((a) => a.kind === 'int') ? 'No tube describes this ball: a function in it can be far away from p, as long as that happens on a short stretch only.' : 'This ball is not a tube around the graph of p.') + (ws.members ? '' : ' Switch on “functions in the ball” to see some.') });
     return { all: true, p, q, r: ws.r, arrows: [{ a: p, b: q, color: this.color(f), dash: '6px,4px', text: '', width: 2 }], dots: dots.concat([{ x: q, color: VEC.v, text: Q, size: 13, stem: true }]), spheres: [], label: { p: P },
-      fns: [{ x: p, color: VEC.w, text: 'p' }, { x: q, color: VEC.v, text: 'q' }], ball: p, cards: [{ f, x: d, name: 'q − p' }], gap: [p, q],
+      fns: [{ x: p, color: VEC.w, text: 'p', key: P }, { x: q, color: VEC.v, text: 'q', key: Q }], ball: p, cards: [{ f, x: d, name: 'q − p' }], gap: [p, q],
       head: ['‖p‖', '‖q‖', '‖q − p‖'], cells: (g) => { const n = this.norm(g, d); return { cells: [this.norm(g, p), this.norm(g, q), n].map(fmtN), mark: isFinite(n) ? ((ws.closed ? n <= ws.r * (1 + 1e-9) : n < ws.r * (1 - 1e-9)) ? 'q in ball' : 'outside') : '' }; }, say,
       read: ['\\|q-p\\|' + this.low(f) + ' = ' + texN(dist), '‖q − p‖ = ' + fmtN(dist)], reads: all.length > 1 ? all.map((g) => { const n = this.norm(g, d); return [this.color(g), '\\|q-p\\|' + this.low(g) + ' = ' + texN(n), '‖q − p‖ (' + this.names(g) + ') = ' + fmtN(n)]; }) : null };
   },
@@ -5581,8 +5615,8 @@ const Scene = {
     if (one) say.push({ text: 'Over ℂ the multiples λv of a vector v ≠ 0 fill all of ℂ, so u itself is one of them and the distance is 0. With real scalars they form a line.' });
     else if (n.many) say.push({ text: 'Every ' + (Store.flat ? 'multiple' : 'point') + ' t·v with t from ' + fmt(n.lo, 4) + ' to ' + fmt(n.hi, 4) + ' has the same, smallest distance ' + fmtN(n.d) + ' from u. ' + (Store.flat ? 'So “the” nearest multiple does not exist. The shaded band contains all of them.' : 'The ball touches the line along a whole segment, so “the” nearest point does not exist.'), warn: true });
     else say.push({ text: 'The nearest multiple of v is ' + nameT(n.t) + '·v, at distance ' + fmtN(n.d) + '.' + (Store.flat ? '' : ' The ball around u with this radius just touches the line.') }, { text: 'With the norm of an inner product there is always exactly one nearest point, the projection. For other norms there can be many.' });
-    return { p: u, r: n.d, closed: true, basis: this.K === 'C' && !one ? [w, rest] : [v, u], raw: true, arrows: [{ b: u, color: VEC.u, text: 'u' }, { b: v, color: VEC.v, text: 'v' }, { a: w, b: u, color: VEC.w, dash: '6px,4px', width: 2, text: '' }], rays: [{ v: this.K === 'C' && !one ? w : v, color: VEC.v }], segs: n.many ? [{ a: E.scale([n.lo, 0], v), b: E.scale([n.hi, 0], v), color: VEC.x }] : [], dots: [{ x: w, color: VEC.x, text: n.many ? '' : 'nearest', size: 12, dir: [1, -1] }], spheres: [],
-      fns: [{ x: u, color: VEC.u, text: 'u' }, { x: v, color: VEC.v, text: 'v', dash: '4px,4px', width: 1.6 }, { x: w, color: VEC.x, text: nameTv(n.t) === 'v' ? 'nearest' : nameTv(n.t) }], cards: [{ f, x: rest, name: 'u − ' + (n.t[1] || n.t[0] < 0 ? '(' + nameTv(n.t) + ')' : nameTv(n.t)), split: true }], gap: [u, w], hair: true, band: n.many ? [E.scale([n.lo, 0], v), E.scale([n.hi, 0], v)] : null, title: 'the ball around <i>u</i> that touches the line',
+    return { p: u, r: n.d, closed: true, basis: this.K === 'C' && !one ? [w, rest] : [v, u], raw: true, arrows: [{ b: u, color: VEC.u, text: 'u' }, { b: v, color: VEC.v, text: 'v' }, { a: w, b: u, color: VEC.w, dash: '6px,4px', width: 2, text: '' }], rays: [{ v: this.K === 'C' && !one ? w : v, color: VEC.v }], segs: n.many ? [{ a: E.scale([n.lo, 0], v), b: E.scale([n.hi, 0], v), color: VEC.x }] : [], dots: [{ x: w, color: VEC.x, text: n.many ? '' : 'nearest multiple of v', size: 12, dir: [1, -1] }], spheres: [],
+      fns: [{ x: u, color: VEC.u, text: 'u' }, { x: v, color: VEC.v, text: 'v', dash: '4px,4px', width: 1.6 }, { x: w, color: VEC.x, text: nameTv(n.t) === 'v' ? 'nearest' : nameTv(n.t), key: n.many ? null : 'nearest multiple of v' }], cards: [{ f, x: rest, name: 'u − ' + (n.t[1] || n.t[0] < 0 ? '(' + nameTv(n.t) + ')' : nameTv(n.t)), split: true }], gap: [u, w], hair: true, band: n.many ? [E.scale([n.lo, 0], v), E.scale([n.hi, 0], v)] : null, title: 'the ball around <i>u</i> that touches the line',
       head: ['distance', 'nearest t·v'], cells: (g) => { const q = this.nearest(g, u, v); return { cells: q ? [fmtN(q.d), q.many ? 't from ' + fmt(q.lo, 3) + ' to ' + fmt(q.hi, 3) : 't = ' + nameT(q.t)] : ['–', '–'] }; }, say,
       read: ['\\min_{t}\\|u-tv\\|' + this.low(f) + '=' + texN(n.d), 'smallest ‖u − t·v‖ = ' + fmtN(n.d)] };
   },
@@ -5602,7 +5636,7 @@ const Scene = {
     const phase = E.fn && cx && !none && usable && (Math.abs(t[1]) > 1e-9 * Core.modulus(t) || t[0] < 0), turn = phase ? E.scale([t[0] / Core.modulus(t), t[1] / Core.modulus(t)], v) : v;
     if (phase) say.push({ text: 'In the plane, v is drawn after multiplication by a number of modulus 1, so that it points along the projection.' });
     return { p: u, r: usable ? d : 0, closed: true, basis: [turn, rest, u], arrows: [{ b: u, color: VEC.u, text: 'u' }, { b: turn, color: VEC.v, text: phase ? 'v (turned)' : 'v' }, ...(one ? [] : [{ b: w, color: VEC.x, text: none ? '' : 'projection' }]), { a: w, b: u, color: VEC.w, dash: '6px,4px', width: 2, text: '' }], rays: one ? [] : [{ v: turn, color: VEC.v }], spheres: [], dots: [],
-      fns: [{ x: u, color: VEC.u, text: 'u' }, { x: v, color: VEC.v, text: 'v' }, ...(usable ? [{ x: w, color: VEC.x, text: none ? '' : nameTv(t), dash: none ? '4px,4px' : null }] : [])], cards: [{ f, x: u, y: v, name: '⟨u, v⟩' }], title: 'the ball around <i>u</i> that touches the line',
+      fns: [{ x: u, color: VEC.u, text: 'u' }, { x: v, color: VEC.v, text: 'v' }, ...(usable ? [{ x: w, color: VEC.x, text: none ? '' : nameTv(t), key: none ? '' : 'projection' + (nameTv(t) === 'v' ? '' : ' = ' + nameTv(t)), dash: none ? '4px,4px' : null }] : [])], cards: [{ f, x: u, y: v, name: '⟨u, v⟩' }], title: 'the ball around <i>u</i> that touches the line',
       head: ['⟨u, v⟩', '‖u‖', '‖v‖', cx ? '|cos θ|' : 'cos θ', 'θ'], cells: (g) => { const q = this.ip(g, u, v), m = this.norm(g, u), n = this.norm(g, v), c = isFinite(m * n) ? (cx ? Core.modulus([q.re, q.im]) : q.re) / (m * n) : NaN; return { cells: [fmtC(q), fmtN(m), fmtN(n), isFinite(c) ? fmt(tidy(c), 3) : '–', Math.abs(c) <= 1 + 1e-9 ? fmt(degrees(c), 3) + '°' : '–'] }; }, say,
       gauge: cx ? { kind: 'disc', max: size, rim: size, dots: [[z, '⟨u, v⟩', VEC.w]] } : { kind: 'segment', max: size, dots: [[z, '⟨u, v⟩', VEC.w]] }, read: ['\\langle u,v\\rangle' + this.low(f) + '=' + texC(z) + (isFinite(ang) ? ',\\quad\\theta=' + fmtTex(tidy(ang), 4) + '^\\circ' : ''), '⟨u, v⟩ = ' + fmtC(z) + (isFinite(ang) ? ', θ = ' + fmt(tidy(ang), 4) + '°' : '')] };
   },
@@ -5623,28 +5657,50 @@ const Scene = {
   },
 
   /* The orthogonal complement of a function u. Every f in V gives one member of it: f minus its
-     projection onto u. Drawn are the one made from v, and some made from simple functions. */
+     projection onto u. The member made from f = v is drawn dark. On request some others are drawn
+     light; to choose one of them means to put the f that it comes from in the place of v. */
   perpLens(f, u, v) {
     const X = this.X, E = this.E, cx = this.K === 'C', z = this.ip(f, v, u), uu = this.ip(f, u, u), odd = this.broken(f), num = (q) => q.cls === REAL || q.cls === NONREAL, good = !odd && uu.cls === REAL && isFinite(uu.re) && uu.re > 1e-12 && num(z) && isFinite(z.re), c = good ? [z.re / uu.re, (z.im || 0) / uu.re].map((q) => tidy(q, this.norm(f, v) / Math.sqrt(uu.re))) : [0, 0], own = !c[0] && !c[1];
-    const w = own ? v : this.sub(v, E.scale(c, u)), n = this.norm(f, w), gone = good && !(n > 1e-7 * this.norm(f, v)), neg = c[0] < 0 || (!c[0] && c[1] < 0), long = own ? 'v' : (neg ? 'v + ' : 'v − ') + nameTv(neg ? [-c[0], -c[1]] : c).replace('v', 'u'), name = own ? 'v' : 'w', say = [];
+    const w = own ? v : this.sub(v, E.scale(c, u)), n = this.norm(f, w), gone = good && !(n > 1e-7 * this.norm(f, v)), neg = c[0] < 0 || (!c[0] && c[1] < 0), long = own ? 'v' : (neg ? 'v + ' : 'v − ') + nameTv(neg ? [-c[0], -c[1]] : c).replace('v', 'u'), show = good && !gone, say = [], family = good && Store.ws.others ? this.others(f, u, uu.re, gone ? null : w) : [];
     if (odd) say.push({ text: this.notOne(f) + ', so the usual rules for u^⊥ do not apply. The thick line in the plane shows where ⟨f, u⟩ = 0.' });
     else if (!good) say.push(isFinite(uu.re) && uu.cls === REAL ? { text: 'u has length 0. Every function is orthogonal to it, so u^⊥ is all of V.' } : { bad: true, text: 'u and v need finite lengths.' });
     else {
-      say.push({ text: 'u^⊥ holds all functions that are orthogonal to u. General form: f − ⟨f, u⟩/⟨u, u⟩ · u, with any f in V. That is f minus its projection onto u, and every function in u^⊥ arises in this way.' });
-      say.push(gone ? { text: 'v is a multiple of u, so nothing is left of it. Type another v.' } : own ? { text: 'v itself lies in u^⊥, because ⟨v, u⟩ = 0.' } : { text: 'From f = v you get w = ' + long + ', the thick green graph. Below you see that ⟨w, u⟩ = 0: the positive and the negative area cancel.' });
-      say.push({ text: 'The thin green graphs are more members of u^⊥, made from simple functions. There are infinitely many directions; the plane of u and ' + (cx && !own ? 'w' : 'v') + ' shows only one of them, the green line.' + (cx ? ' Its colours show |⟨f, u⟩|.' : '') });
+      say.push({ text: 'u^⊥ holds all functions orthogonal to u. Every f in V gives one of them: f minus its projection onto u.' });
+      say.push(gone ? { text: 'v is a multiple of u, so nothing is left of it. Type another v.' } : { text: (own ? 'v already lies in u^⊥, so w = v.' : 'For f = v this is w = ' + long + '.') + (cx ? ' ⟨w, u⟩ = 0.' : ' The areas above and below 0 cancel, so ⟨w, u⟩ = 0.') });
     }
     const U = App.compiled.vec.u, sum = U && /[+\-−<>?]/.test(U.text.trim().slice(1)), tex = U && U.tex && U.tex.length < 90 ? (sum ? '\\left(' + U.tex + '\\right)' : U.tex) : 'u(x)', low = this.low(f), set = 'u^{\\bot}=\\{g\\in V:\\langle g,u\\rangle' + low + '=0\\}', plain = 'u^⊥ = {g ∈ V : ⟨g, u⟩ = 0}';
-    return { p: E.zero, r: 0, form: (x) => { const q = this.ip(f, x, u); return q.cls !== REAL && q.cls !== NONREAL ? NaN : cx ? Core.modulus([q.re, q.im]) : q.cls === REAL ? q.re : NaN; }, line: PERP, rays: cx && good && !gone ? [{ v: w, color: PERP, width: 4 }] : [], basis: cx && good && !own && !gone ? [u, w, v] : [u, v], arrows: [{ b: u, color: VEC.u, text: 'u' }, { b: v, color: VEC.v, text: 'v' }, ...(good && !own && !gone ? [{ b: w, color: PERP, text: name }, { a: v, b: w, color: VEC.v, dash: '4px,4px', width: 1.5, text: '' }] : [])], spheres: [], dots: good && !gone ? [{ x: E.scale([-0.9, 0], w), color: PERP, text: 'u^⊥', size: 0.1 }] : [], fns: [{ x: u, color: VEC.u, text: 'u' }, { x: v, color: VEC.v, text: 'v', width: good && !own ? 1.6 : null }, ...(good && !own && !gone ? [{ x: w, color: PERP, text: name }] : [])], family: good ? this.kernel(f, u, uu.re) : [], cards: [{ f, x: v, y: u, name: '⟨v, u⟩' }, ...(good && !own && !gone ? [{ f, x: w, y: u, name: '⟨' + name + ', u⟩' }] : [])],
+    return { p: E.zero, r: 0, form: (x) => { const q = this.ip(f, x, u); return q.cls !== REAL && q.cls !== NONREAL ? NaN : cx ? Core.modulus([q.re, q.im]) : q.cls === REAL ? q.re : NaN; }, line: PERP, lineName: good ? 'u^⊥' : '', rays: cx && show ? [{ v: w, color: PERP, width: 4 }] : [], basis: cx && show && !own ? [u, w, v] : [u, v], arrows: [{ b: u, color: VEC.u, text: 'u' }, ...(show && own ? [] : [{ b: v, color: VEC.v, text: 'v' }]), ...(show ? [{ b: w, color: PERP, text: own ? 'w = v' : 'w' }] : []), ...(show && !own ? [{ a: v, b: w, color: VEC.v, dash: '4px,4px', width: 1.5, text: '' }] : [])], spheres: [], dots: [],
+      fns: [{ x: u, color: VEC.u, text: 'u' }, ...(show && own ? [] : [{ x: v, color: VEC.v, text: 'v', width: good ? 1.6 : null }]), ...(show ? [{ x: w, color: PERP, text: 'w', key: own ? 'w = v' : 'w', width: 4 }] : [])], family, cards: [...(show && own ? [] : [{ f, x: v, y: u, name: '⟨v, u⟩' }]), ...(show ? [{ f, x: w, y: u, name: '⟨w, u⟩' }] : [])],
       head: ['⟨v, u⟩', '⟨u, u⟩'], cells: (g) => ({ cells: [this.ip(g, v, u), this.ip(g, u, u)].map(fmtC) }), say,
       reads: good ? [[null, set + '=\\Bigl\\{f-\\frac{\\langle f,u\\rangle}{\\langle u,u\\rangle}\\,u:f\\in V\\Bigr\\}', plain + ' = {f − ⟨f, u⟩/⟨u, u⟩ · u : f ∈ V}'], [PERP, 'g(x)=f(x)-\\frac{\\langle f,u\\rangle}{' + fmtTex(tidy(uu.re), 4) + '}\\cdot ' + tex + ',\\quad f\\in V', 'here g(x) = f(x) − ⟨f, u⟩/' + fmtN(uu.re) + ' · ' + (U ? (sum ? '(' + U.text.trim() + ')' : U.text.trim()) : 'u(x)') + ', for any f in V']] : [[null, set, plain]] };
   },
-  /* a few members of u^⊥, all with the same length */
+  /* Members of u^⊥ made from simple functions f, all of about the same length. f is multiplied by a
+     round number, so that it can be typed: { x: the member, text: f }. */
   kernel(f, u, uu) {
     const E = this.E, key = f.sig + '§' + E.sig(u) + '§' + this.K + JSON.stringify(Store.ws.fn); if (this._ker && this._ker.key === key) return this._ker.list; const list = [], size = 0.55 * Math.sqrt(uu);
-    const all = this.trials(), plain = (g) => !/max/.test(g.terms[0][0].text); for (const g of all.filter(plain).concat(all.filter((g) => !plain(g)))) { if (list.length >= 7) break; const q = this.ip(f, g, u); if ((q.cls !== REAL && q.cls !== NONREAL) || !isFinite(q.re)) continue; const h = this.sub(g, E.scale([q.re / uu, (q.im || 0) / uu], u)), n = this.norm(f, h), m = this.norm(f, g); if (n > 1e-3 * m && isFinite(n)) list.push(E.scale([size / n, 0], h)); }
+    for (const g of this.simple()) { if (list.length >= 7) break; const h = this.off(f, g, u, uu), n = h ? this.norm(f, h) : 0; if (!(n > 1e-3 * this.norm(f, g)) || !isFinite(n)) continue; const s = this.round(size / n), x = E.scale([s, 0], h); if (!list.some((q) => this.along(f, q.x, x))) list.push({ x, text: this.times(s, g.terms[0][0].text) }); }
     this._ker = { key, list }; return list;
   },
+  /* well-known functions that lie in V */
+  simple() {
+    const S = Store.ws.fn, T = FN_SPACES[S.space], cx = this.K === 'C', key = JSON.stringify(S) + this.K; if (this._simple && this._simple.key === key) return this._simple.list; const p = !T.line && S.b - S.a < 2.5 ? 'pi*' : '', q = p ? '2*pi*' : '2*', mid = (S.a + S.b) / 2; let L;
+    if (T.line) { L = ['exp(-x^2)', 'x*exp(-x^2)', '1/(1 + x^2)', 'x/(1 + x^2)', 'x^2*exp(-x^2)', 'exp(-(x - 1)^2)', 'exp(-(x + 1)^2)', 'cos(x)*exp(-x^2/4)']; if (cx) L.unshift('exp(i*x - x^2)', 'i*x*exp(-x^2)'); if (!T.vanish && !T.square) L.unshift('1', 'sin(x)', 'cos(x)', ...(T.bounded ? [] : ['x', 'x^2'])); if (T.rough) L.splice(2, 0, 'abs(x) < 1 ? 1 : 0'); }
+    else { L = ['1', 'x', 'x^2', 'cos(' + p + 'x)', 'sin(' + p + 'x)', 'x^3', 'sin(' + q + 'x)', 'cos(' + q + 'x)', 'exp(x)']; if (cx) L.unshift('exp(i*' + p + 'x)', 'exp(-i*' + p + 'x)', 'i*x'); if (T.rough) L.splice(2, 0, 'x < ' + Number(mid.toPrecision(4)) + ' ? 0 : 1'); }
+    const list = L.map((t) => this.E.F.of(Core.makeFunction(t, new Map()))); this._simple = { key, list }; return list;
+  },
+  /* the ones that are drawn light: without the dark one, and with the reader's own v if another was chosen */
+  others(f, u, uu, w) {
+    const o = App.compiled.vec.o, h = o ? this.off(f, this.E.F.of(o), u, uu) : null, n = h ? this.norm(f, h) : 0, mine = n > 1e-7 * Math.sqrt(uu) && isFinite(n) ? [{ x: h, text: Store.ws.chose.own }] : [];
+    return mine.concat(this.kernel(f, u, uu).filter((q) => !mine.length || !this.along(f, q.x, h))).filter((q) => !w || !this.along(f, q.x, w));
+  },
+  /* g minus its projection onto u */
+  off(f, g, u, uu) { const q = this.ip(f, g, u); if ((q.cls !== REAL && q.cls !== NONREAL) || !isFinite(q.re)) return null; const c = [q.re / uu, (q.im || 0) / uu].map((t) => tidy(t, this.norm(f, g) / Math.sqrt(uu))); return c[0] || c[1] ? this.sub(g, this.E.scale(c, u)) : g; },
+  /* true if x and y have the same direction */
+  along(f, x, y) { const q = this.ip(f, x, y); return Math.hypot(q.re, q.im || 0) > (1 - 1e-7) * this.norm(f, x) * this.norm(f, y); },
+  round(t) { const p = Math.pow(10, Math.floor(Math.log10(t))), m = t / p; return Number(((m < 1.4 ? 1 : m < 3.2 ? 2 : m < 7 ? 5 : 10) * p).toPrecision(2)); },
+  times(s, t) { if (s === 1) return t; if (t === '1') return String(s); if (t.startsWith('1/')) return s + t.slice(1); let bare = t; for (let k = 0; k < 9 && /\([^()]*\)/.test(bare); k++) bare = bare.replace(/\([^()]*\)/g, ''); return s + '*' + (/[+\-<>?]/.test(bare) ? '(' + t + ')' : t); },
+  /* a light graph was clicked */
+  choose(q) { const ws = Store.ws, was = ws.chose; ws.chose = { own: was && was.pick === ws.v ? was.own : ws.v, pick: q.text }; ws.v = q.text; ws.view.fit = true; Store.notify({ rows: true, view: true }); },
 
   /* ---------- from vectors to things on the axes ---------- */
 
@@ -5653,6 +5709,8 @@ const Scene = {
     const N = this.now; if (!N || Store.flat) return []; const list = N.arrows.map((q) => q.b).concat((N.dots || []).map((q) => q.x), N.fns.length && this.E.fn ? N.fns.map((q) => q.x) : []);
     return list.map((x) => this.plane(x)).filter(Boolean);
   },
+  /* the points p and 0 of a ball keep their names in the picture; vectors have theirs in the key */
+  named(q) { return !!q.text && (this.E.fn || q.text !== '0'); },
   overlay(win) {
     const N = this.now, O = { arrows: [], lines: [], dots: [] }; if (!N || !this.f) return O; const P = (x) => this.plane(x), one = Store.dim === 1, c = N.p || this.E.zero, C = App.compiled;
     const R = one ? Math.max(...win.x.map(Math.abs)) : 2 * Math.hypot(win.x[1] - win.x[0], win.y[1] - win.y[0]) + Math.hypot(...App.q.p), stem = (q, x) => (q.stem ? this.norm(this.f, this.sub(x, c)) : undefined);
@@ -5666,9 +5724,11 @@ const Scene = {
       for (const g of N.rings || []) { const pts = g.xs.map(P); if (pts.every(Boolean)) O.lines.push({ pts, color: g.color, width: 2.4, dash: '2px,4px' }); }
       for (const s of N.segs || []) { const a = P(s.a), b = P(s.b); if (a && b) O.lines.push({ pts: [a, b], color: s.color, width: 8 }); }
     }
-    for (const q of N.arrows) { const a = q.a ? P(q.a) : this.E.fn || !one ? [0, 0] : [0], b = P(q.b); if (a && b) O.arrows.push({ a, b, color: q.color, text: one && q.mid ? '' : q.text, dash: q.dash, width: q.width, mid: q.mid, stem: stem(q, q.b) }); }
-    for (const q of N.dots || []) { const b = P(q.x); if (b) O.dots.push({ at: b, color: q.color, text: q.text, size: q.size, hollow: q.hollow, dir: q.dir, stem: stem(q, q.x) }); }
-    if (this.E.fn && N.label) O.dots.push({ at: App.q.p, color: INK.strong, text: N.label.p, size: 13, dir: [-1, -1] });
+    for (const q of N.arrows) { const a = q.a ? P(q.a) : this.E.fn || !one ? [0, 0] : [0], b = P(q.b); if (a && b) O.arrows.push({ a, b, color: q.color, name: one && q.mid ? '' : q.text, dash: q.dash, width: q.width, mid: q.mid, stem: stem(q, q.b) }); }
+    for (const q of N.dots || []) { const b = P(q.x); if (b) O.dots.push({ at: b, color: q.color, text: this.named(q) ? '' : q.text, size: q.size, hollow: q.hollow, dir: q.dir, stem: stem(q, q.x) }); }
+    /* on one line the shorter arrow lies on top; an arrow that would be hidden is wider */
+    const len = (q) => Math.hypot(q.b[0] - q.a[0], (q.b[1] || 0) - (q.a[1] || 0)); O.arrows.sort((p, q) => len(q) - len(p)); O.arrows.forEach((q, k) => { if (hidden(q, O.arrows.slice(k + 1))) q.width = 6; });
+    if (this.E.fn && N.label) O.dots.push({ at: App.q.p, color: INK.strong, text: '', size: 13 });
     if (one && N.form) { const xs = []; for (let k = 0; k <= 100; k++) xs.push(win.x[0] + (win.x[1] - win.x[0]) * k / 100); O.graphs = [{ x: xs, y: xs.map((x) => N.form([x])), color: this.A.color }]; }
     return O;
   },
@@ -5750,7 +5810,7 @@ const Graphs = {
     this.box = box; this.main = box('gmain', 'Graphs of the functions'); this.space = box('gmain', 'Graphs of the functions in space'); this.row = el('div', { class: 'cards' });
     this.tools = el('div', { class: 'zoomers' }, zoomButton('+', 'Show less of the x-axis', () => this.zoom(0.6)), zoomButton('−', 'Show more of the x-axis', () => this.zoom(1 / 0.6)));
     this.turn = el('button', { type: 'button', class: 'chip', onclick: () => { Store.ws.graph3 = !Store.ws.graph3; Store.notify({ look: true }); } });
-    this.main.root.append(this.tools); this.root.append(this.main.root, this.space.root, this.row, this.turn, el('p', { class: 'cover', hidden: true }, el('span'))); this.point(this.main);
+    this.key = el('ul', { class: 'legend gkey', 'aria-label': 'Key' }); this.main.root.append(this.tools); this.root.append(this.main.root, this.space.root, this.key, this.row, this.turn, el('p', { class: 'cover', hidden: true }, el('span'))); this.point(this.main);
     new ResizeObserver(() => { const q = this.root.clientWidth + 'x' + this.root.clientHeight; if (this._size && q !== this._size && q !== '0x0') Store.notify({ resize: true }); this._size = q; }).observe(this.root);
   },
   zoom(f) { const w = this.window(); if (!FN_SPACES[Store.ws.fn.space].line) return; const c = (w[0] + w[1]) / 2, h = clamp((w[1] - w[0]) / 2 * f, 0.5, 500); Store.ws.gx = [c - h, c + h].map((q) => Number(q.toPrecision(5))); Store.notify({ look: true }); },
@@ -5762,7 +5822,15 @@ const Graphs = {
   /* Pointing at a place of any graph shows the values there in all of them. */
   point(v) {
     const move = (e) => { if (!v.geo) return; const r = v.root.getBoundingClientRect(), g = v.geo, t = (e.clientX - r.left - g.M.l) / (g.W - g.M.l - g.M.r); this.show(t < -0.03 || t > 1.03 ? null : g.x[0] + clamp(t, 0, 1) * (g.x[1] - g.x[0])); };
-    v.root.addEventListener('pointermove', move); v.root.addEventListener('pointerdown', move); v.root.addEventListener('pointerleave', () => this.show(null));
+    if (v !== this.main) { v.root.addEventListener('pointermove', move); v.root.addEventListener('pointerdown', move); v.root.addEventListener('pointerleave', () => this.show(null)); return; }
+    const look = (e) => { this.hot = this.near(e); v.root.style.cursor = this.hot ? 'pointer' : ''; move(e); };
+    v.root.addEventListener('pointermove', look); v.root.addEventListener('pointerdown', look); v.root.addEventListener('pointerleave', () => { this.hot = null; this.show(null); });
+    v.root.addEventListener('click', (e) => { const q = e.target.closest('button') ? null : this.near(e); if (q) { this.hot = null; v.root.style.cursor = ''; Scene.choose(q.pick); } });
+  },
+  /* the light graph under the pointer, or null */
+  near(e) {
+    const v = this.main, g = v.geo, D = this.D; if (!g || !D || !D.picks || !D.picks.length) return null; const r = v.root.getBoundingClientRect(), w = g.W - g.M.l - g.M.r, h = g.H - g.M.t - g.M.b, X = e.clientX - r.left - g.M.l, Y = e.clientY - r.top - g.M.t, n = D.xs.length - 1, reach = e.pointerType === 'touch' ? 20 : 9, y = (t) => (g.yr[1] - t) / (g.yr[1] - g.yr[0]) * h; if (X < -reach || X > w + reach) return null;
+    let best = null, least = reach; for (const q of D.picks) for (const c of [q.re, q.im]) if (c) for (let k = Math.max(0, Math.floor((X - reach) / w * n)); k <= Math.min(n, Math.ceil((X + reach) / w * n)); k++) { const d = Math.hypot(k / n * w - X, y(c[k]) - Y); if (d < least) { least = d; best = q; } } return best;
   },
   show(x) {
     this.at = x; const D = this.D, views = [this.main].concat(this.cards.slice(0, D && D.cards ? D.cards.length : 0)); for (const v of views) { v.marks.replaceChildren(); v.note.hidden = true; } if (x === null || !D) return;
@@ -5773,6 +5841,7 @@ const Graphs = {
     const near = 'x = ' + (Math.abs(x) < 1e-9 ? '0' : fmt(x, 3));
     if (!this.main.root.hidden && this.main.geo) {
       const v = this.main, F = frame(v), c = D.curves, [i, j] = D.pair || []; draw(v, 'line', { x1: F.X(x), x2: F.X(x), y1: F.top, y2: F.low, stroke: INK.mid, 'stroke-width': 1, 'stroke-dasharray': '3 3' });
+      if (this.hot && D.picks.includes(this.hot)) { let path = ''; const y = this.hot.re; for (let m = 0; m < D.xs.length; m += 2) if (isFinite(y[m])) path += (path ? 'L' : 'M') + F.X(D.xs[m]).toFixed(1) + ' ' + F.Y(y[m]).toFixed(1); draw(v, 'path', { d: path, fill: 'none', stroke: PERP, 'stroke-width': 3 }); }
       if (D.pair && !c[i].im && !c[j].im) draw(v, 'line', { x1: F.X(x), x2: F.X(x), y1: F.Y(c[i].re[k]), y2: F.Y(c[j].re[k]), stroke: INK.strong, 'stroke-width': 4 });
       for (const q of c) if (isFinite(q.re[k])) { draw(v, 'circle', { cx: F.X(x), cy: F.Y(q.re[k]), r: 5, fill: q.color, stroke: '#fff', 'stroke-width': 1.6 }); if (q.im) draw(v, 'circle', { cx: F.X(x), cy: F.Y(q.im[k]), r: 4, fill: '#fff', stroke: q.color, 'stroke-width': 2 }); }
       const val = (q) => Core.scalarText([tidy(q.re[k]), q.im ? tidy(q.im[k]) : 0].map((t) => Number(t.toPrecision(3)))); say(v, F, near + ':  ' + c.filter((q) => q.text).map((q) => q.text + '(x) = ' + val(q)).join(',  ') + (D.pair ? ',  gap ' + fmt(tidy(Math.hypot(c[i].re[k] - c[j].re[k], (c[i].im ? c[i].im[k] : 0) - (c[j].im ? c[j].im[k] : 0))), 3) : ''));
@@ -5807,7 +5876,7 @@ const Graphs = {
       if (h && ws.r < 1e6) { const r = h.map((w) => (w > 0 ? ws.r / w : NaN)); D.pipe = { c, r, color }; D.tube = { lo: c.re.map((v, k) => v - r[k]), hi: c.re.map((v, k) => v + r[k]), color, closed: ws.closed }; }
       if (ws.members) { const key = f.sig + JSON.stringify(ws.fn) + ws.field; if (!this._s || this._s.key !== key) this._s = { key, list: Core.ballSamples(F, f, ws.fn, ws.field, 18) }; for (const [g, s] of this._s.list) D.samples.push(Object.assign({ color }, vals(F.add(N.ball, F.scale([s * ws.r, 0], F.of(g)))))); }
     }
-    if (N.family) for (const h of N.family) D.samples.push(Object.assign({ color: PERP }, vals(h)));
+    D.picks = (N.family || []).map((q) => Object.assign({ color: PERP_LIGHT, pick: q }, vals(q.x))); D.samples.push(...D.picks);
     if (N.band) { const [p, q] = N.band.map(vals); if (!p.im && !q.im) D.fills.push({ a: p.re, b: q.re, color: VEC.x }); }
 
     /* the norm in the picture of the two functions: thin lines for the gaps, the greatest
@@ -5858,7 +5927,8 @@ const Graphs = {
 
   draw() {
     const on = this.shown(); this.root.hidden = !on; $('boards').classList.toggle('two', Store.fn && App.fnLayout() === 'both'); if (!on) return;
-    const cover = this.root.lastChild, bad = !Scene.now; cover.hidden = !bad; this.main.root.hidden = this.row.hidden = bad; if (bad) { this.D = null; this.space.root.hidden = true; this.turn.hidden = true; const r = Store.ws.rows.find((q) => q.kind === 'metric'), info = r && App.compiled.rows.get(r.id); cover.firstChild.textContent = !r ? 'Add a ' + TYPES[Store.type].row + ' row to start.' : info && info.error ? info.error : 'Every ' + (Store.type === 'n' ? 'norm' : 'inner product') + ' is hidden. Switch one on in its row.'; return; }
+    const cover = this.root.lastChild, bad = !Scene.now; cover.hidden = !bad; this.main.root.hidden = this.row.hidden = this.key.hidden = bad; if (bad) { this.D = null; this.space.root.hidden = true; this.turn.hidden = true; const r = Store.ws.rows.find((q) => q.kind === 'metric'), info = r && App.compiled.rows.get(r.id); cover.firstChild.textContent = !r ? 'Add a ' + TYPES[Store.type].row + ' row to start.' : info && info.error ? info.error : 'Every ' + (Store.type === 'n' ? 'norm' : 'inner product') + ' is hidden. Switch one on in its row.'; return; }
+    const names = Key.graphs(Scene.now), sig = JSON.stringify(names); if (sig !== this._key) { this._key = sig; this.key.replaceChildren(...names.map(legendItem)); }
     const D = this.D = this.data(), cx = Store.ws.field === 'C', three = cx && Store.ws.graph3 && hasWebGL(), size = (v) => [Math.max(120, v.root.clientWidth), Math.max(70, v.root.clientHeight)], cfg = STATIC, C = D.cards;
     this.main.root.hidden = three; this.space.root.hidden = !three; this.row.hidden = !C.length; this.root.classList.toggle('alone', !C.length); this.turn.hidden = !cx || !hasWebGL(); this.turn.textContent = three ? 'Show Re and Im' : 'Show in space'; this.tools.hidden = !D.line;
     while (this.cards.length < C.length) { const v = this.box('gcard', 'What the norm measures'); v.head = el('p', { class: 'card-head' }, el('b'), ' ', el('span')); v.card = el('div', { class: 'card' }, v.head, v.root); this.point(v); this.cards.push(v); }
@@ -5867,7 +5937,7 @@ const Graphs = {
     if (three) {
       const now = performance.now(), v = this.space; if (App.interacting && v.took && now - v.last < 1.5 * v.took) { App.later3D = true; } else {
         const [W, H] = size(v); react(v, figureGraph3(D, W, H, false), { displayModeBar: false, responsive: false, scrollZoom: true, showTips: false });
-        if (!v.wired) { v.wired = true; v.plot.on('plotly_relayout', () => { this.camera = readCamera(v.plot); }); } v.last = performance.now(); v.took = v.last - now; requestAnimationFrame(() => requestAnimationFrame(() => { v.took = Math.max(v.took, performance.now() - now - 16); v.last = performance.now(); }));
+        if (!v.wired) { v.wired = true; v.plot.on('plotly_relayout', () => { this.camera = readCamera(v.plot); }); const graph = (e) => { const q = e && e.points && e.points[0], k = q && q.data && q.data.meta; this.hot3 = typeof k === 'number' && this.D && this.D.picks[k] ? this.D.picks[k] : null; v.root.style.cursor = this.hot3 ? 'pointer' : ''; }; v.plot.on('plotly_hover', graph); v.plot.on('plotly_unhover', () => graph(null)); let from = null; v.root.addEventListener('pointerdown', (e) => { from = [e.clientX, e.clientY]; }, true); v.root.addEventListener('click', (e) => { const q = this.hot3; if (q && from && Math.hypot(e.clientX - from[0], e.clientY - from[1]) < 5 && this.D.picks.includes(q)) { this.hot3 = null; v.root.style.cursor = ''; Scene.choose(q.pick); } }, true); } v.last = performance.now(); v.took = v.last - now; requestAnimationFrame(() => requestAnimationFrame(() => { v.took = Math.max(v.took, performance.now() - now - 16); v.last = performance.now(); }));
       }
     } else { const [W, H] = size(this.main); react(this.main, figureGraph(this.plain(D), W, H, false), cfg); this.main.geo = { M: D.margin, W, H, x: D.x, yr: D.yr }; }
     C.forEach((c, k) => { const v = this.cards[k], [W, H] = size(v), M = this.cardMargin(C.length); react(v, figureParts(this.cardData(c, M), W, H, false), cfg); v.geo = { M, W, H, x: D.x, yr: c.yr }; });
@@ -6060,10 +6130,11 @@ const Lambda = {
   init() {
     const m = $('lamAbs'), a = $('lamArg');
     const go = () => { Store.ws.lam = [Number(m.value), Store.ws.field === 'C' ? Number(a.value) : 0]; Store.ws.view.fit = true; App.interacting = 'lam'; Store.notify({ vec: true }); };
+    for (const b of document.querySelectorAll('[data-others]')) b.addEventListener('click', () => { Store.ws.others = !!b.dataset.others; Store.notify({ vec: true }); });
     for (const s of [m, a]) { s.addEventListener('input', go); s.addEventListener('change', () => { App.interacting = null; Store.notify({ settle: true }); }); }
   },
   update() {
-    const ws = Store.ws, on = Store.type !== 'm' && (ws.lens === 'scale' || (Store.state.mode === 'if' && ws.lens === 'angle')), cx = ws.field === 'C'; $('lamGroup').hidden = !on; if (!on) return;
+    const ws = Store.ws, on = Store.type !== 'm' && (ws.lens === 'scale' || (Store.state.mode === 'if' && ws.lens === 'angle')), cx = ws.field === 'C'; $('lamGroup').hidden = !on; const perp = Store.state.mode === 'if' && ws.lens === 'perp' && Graphs.shown(); $('perpGroup').hidden = !perp; if (perp) for (const b of document.querySelectorAll('[data-others]')) b.setAttribute('aria-pressed', String(!!b.dataset.others === ws.others)); $('perpHint').hidden = !perp || !ws.others; if (!on) return;
     const m = $('lamAbs'), a = $('lamArg'); m.min = cx ? 0 : -4; m.max = 4; m.step = 0.05; if (Number(m.value) !== ws.lam[0]) m.value = ws.lam[0]; a.hidden = $('argWord').hidden = !cx; if (cx && Number(a.value) !== ws.lam[1]) a.value = ws.lam[1];
     $('lamWord').textContent = cx ? '|λ|' : 'λ'; $('lamOut').textContent = 'λ = ' + Core.scalarText(Scene.lambda.map((q) => Number(q.toPrecision(3))));
   }
@@ -6099,12 +6170,12 @@ function showSpaceHelp() {
     el('h3', { text: LENSES[Store.state.mode].length > 1 ? 'The pictures' : 'The picture' }),
     bullets(...LENSES[Store.state.mode].map((q) => PICTURES[q] + ': ' + {
       dist: 'the graphs of u and v and their distance ‖u − v‖. Below the graphs every visible norm shows what it takes the greatest value of, or the area under. Point at any x to compare the gap there with the panels.',
-      ball: Store.flat ? 'the ball around u with radius r. For a sup norm it is a tube around the graph; for other norms you can switch on some functions that lie in it.' : n ? 'every ball is the unit ball, moved and stretched. Its shape tells you everything about the norm.' + (k === 3 ? ' The balls are drawn as solids; the lines on them are the sections with the coordinate planes through the centre, solid if the boundary belongs to the ball and dashed if not. Drag to turn the picture. Move p, u and v with the sliders on the left.' : '') : k === 'f' ? 'p is the centre and q another function. You can drag both in the plane.' : k === 1 ? 'the balls of the norm √⟨x, x⟩, which are intervals.' : 'the balls of the norm √⟨x, x⟩. For an inner product they are always ellipses or discs.',
+      ball: Store.flat ? 'the ball around u with radius r. For a sup norm it is a tube around the graph; for other norms you can switch on some functions that lie in it.' : (k === 'f' || k === 1 ? '' : 'every ball is the unit ball, moved to p and stretched by the factor r: B(p, r) = p + r·B(0, 1). The ' + (k === 3 ? 'dotted lines mark' : 'thin dashed line is') + ' the unit sphere around 0. ') + (n ? (k === 1 ? 'every ball is the unit ball, moved to p and stretched by the factor r: B(p, r) = p + r·B(0, 1). ' : '') + 'The shape of the unit ball tells you everything about the norm.' + (cx && k === 'c' ? ' With complex scalars it has to be a disc, because ‖λz‖ = ‖z‖ for every λ with |λ| = 1.' : '') + (k === 3 ? ' The balls are drawn as solids; the lines on them are the sections with the coordinate planes through the centre, solid if the boundary belongs to the ball and dashed if not. Drag to turn the picture. Move p, u and v with the sliders on the left.' : '') : k === 'f' ? 'p is the centre and q another function. You can drag both in the plane.' : k === 1 ? 'the balls of the norm √⟨x, x⟩, which are intervals.' : 'They are the balls of the norm √⟨x, x⟩, and for an inner product they are always ellipses or discs.'),
       tri: Store.flat ? '‖u‖, ‖v‖ and ‖u + v‖ side by side on the same scale.' : 'the sphere around u with radius ‖v‖ lies in the ball around 0 with radius ‖u‖ + ‖v‖.',
       scale: n ? 'λu for the λ you choose, and all multiples μu with |μ| = |λ|. These are two vectors for real scalars and a circle for complex ones.' : 'what happens to ⟨u, v⟩ when u or v is multiplied by λ.',
       law: n ? 'it holds for all u and v exactly when the norm comes from an inner product.' : 'it always holds for the norm of an inner product, and the lengths alone give the inner product back.',
       near: Store.flat ? 'the multiple t·v that is nearest to u. There can be many.' : 'the smallest ball around u that touches the line through 0 and v. It may touch it along a whole segment.',
-      angle: 'the part of u along v, and what is left over. The bar or disc below the numbers is the Cauchy–Schwarz inequality.' + (k === 'f' ? ' With λ you scale u and see what happens to the product, the projection and the angle.' : ''), perp: 'all functions that are orthogonal to u. Every f in V gives one of them: f minus its projection onto u. In the plane u^⊥ is the green line, where ⟨f, u⟩ = 0.'
+      angle: 'the part of u along v, and what is left over. The bar or disc below the numbers is the Cauchy–Schwarz inequality.' + (k === 'f' ? ' With λ you scale u and see what happens to the product, the projection and the angle.' : ''), perp: 'all functions that are orthogonal to u. Every f in V gives one of them: f minus its projection onto u. The dark green graph is the one for f = v. “Show” adds some others in light green; click one to choose it. In the plane u^⊥ is the green line, where ⟨f, u⟩ = 0. The plane shows only one direction of u^⊥, but there are infinitely many.' + (cx ? ' Its colours show |⟨f, u⟩|.' : '')
     }[q])),
     k === 'f' && !n ? el('h3', { text: 'Functions as arrows' }) : null,
     k === 'f' && !n ? para('u and v span a plane inside the space of functions. The picture on the right shows this plane, and the same colours are used for the graphs on the left. What you see of a ball there is its cross-section with the plane. Lengths and angles are drawn as the inner product measures them, so orthogonal functions really are at right angles.') : null,
@@ -6182,8 +6253,10 @@ const Solid = {
     }
     for (const r of N.rays || []) { const m = Math.hypot(...r.v); if (m > 1e-12) { const d = r.v.map((q) => q / m), o = [0, 0, 0]; D.lines.push(Object.assign(run([to(o, d, -wall(o, d)), to(o, d, wall(o, d))]), { color: r.color, width: 3 })); } }
     for (const s of N.segs || []) D.lines.push(Object.assign(run([s.a, s.b]), { color: s.color, width: 13 }));
-    for (const q of N.arrows) { const a = q.a || [0, 0, 0]; if (Math.hypot(...q.b.map((c, k) => c - a[k])) > 1e-9 * L) D.arrows.push({ a, b: q.b, color: q.color, text: q.text, dash: q.dash, mid: q.mid, foot: !!q.stem }); }
-    for (const q of N.dots || []) D.dots.push({ at: q.x, color: q.color, text: q.text, hollow: q.hollow, size: q.size > 10 ? 7 : 5.5 });
+    for (const q of N.arrows) { const a = q.a || [0, 0, 0]; if (Math.hypot(...q.b.map((c, k) => c - a[k])) > 1e-9 * L) D.arrows.push({ a, b: q.b, color: q.color, dash: q.dash, foot: !!q.stem && !!q.text }); }
+    /* an arrow that others would hide is drawn a little beside its place */
+    D.arrows.forEach((q, k) => { if (!hidden(q, D.arrows.filter((r, m) => m !== k && (m > k || Math.hypot(...r.b.map((c, i) => c - r.a[i])) < 0.999 * Math.hypot(...q.b.map((c, i) => c - q.a[i])))))) return; const d = q.b.map((c, i) => c - q.a[i]), e = Math.abs(d[0]) + Math.abs(d[1]) > 1e-9 * L ? [-d[1], d[0], 0] : [1, 0, 0], n = Math.hypot(...e), s = e.map((c) => 0.045 * L * c / n); q.a = q.a.map((c, i) => c + s[i]); q.b = q.b.map((c, i) => c + s[i]); q.foot = false; });
+    for (const q of N.dots || []) D.dots.push({ at: q.x, color: q.color, text: Scene.named(q) ? '' : q.text, hollow: q.hollow, size: q.size > 10 ? 7 : 5.5 });
     if (N.all) { D.dots.push({ at: ws.p, color: INK.strong, text: 'p', size: 6.5 }); if (ws.p.some((c) => c !== 0)) D.foot = ws.p; }
     this.on = on; return D;
   },
@@ -6212,13 +6285,13 @@ const Solid = {
   foot() {
     const N = Scene.now, items = [], area = this.legend.parentNode; area.style.minHeight = App.still ? area.offsetHeight + 'px' : '';
     if (N) {
-      const plain = (t) => t.replace(/<[^>]+>/g, ''), V = App.compiled.sub;
-      if (N.all) { for (const r of Scene.drawn()) items.push(['disc', r.color, leftWord() + (App.index(r) ? ' (' + Core.letter(App.index(r)) + ')' : '') + ' = ' + rowLabel(r)]); items.push([App.q.closed ? 'rimC' : 'rimO', INK.mid, App.q.closed ? 'the boundary belongs to the ball' : 'the boundary does not belong to the ball']); }
-      else { items.push(['disc', Scene.A.color, plain(N.title || 'the ball')]); if ((N.spheres || []).length) items.push(['disc', mix(Scene.A.color, '#000000', 0.45), 'the sphere of radius ‖v‖ around u']); }
+      const V = App.compiled.sub; items.push(...Key.plane(N));
+      if (N.all) { for (const r of Scene.drawn()) items.push(['disc', r.color, leftWord() + (App.index(r) ? ' (' + Core.letter(App.index(r)) + ')' : '') + ' = ' + rowLabel(r)]); items.push([App.q.closed ? 'rimC' : 'rimO', INK.mid, App.q.closed ? 'the boundary belongs to the ball' : 'the boundary does not belong to the ball']); if (N.spheres.some((s) => s.thin)) items.push(['dots', mix(Scene.A.color, '#000000', 0.3), 'the unit sphere around 0']); }
+      else items.push(...Key.aux(N));
       if (V && (V.kind === 'plane' || V.kind === 'line')) items.push([V.kind === 'plane' ? 'out' : 'curve', V.kind === 'plane' ? INK.out : '#8895A2', 'V']);
       if (this.on) items.push(['on', INK.mid, Scene.drawn().length > 1 ? 'some balls go on beyond the picture' : 'the ball goes on beyond the picture']);
     }
-    const sig = JSON.stringify(items); if (sig !== this._leg) { this._leg = sig; this.legend.replaceChildren(...items.map(([k, c, t]) => el('li', {}, legendSwatch(k, c), t))); }
+    const sig = JSON.stringify(items); if (sig !== this._leg) { this._leg = sig; this.legend.replaceChildren(...items.map(legendItem)); }
   }
 };
 
@@ -7880,7 +7953,7 @@ const Meas = Object.assign(Object.create(Ops), {
     for (const b of document.querySelectorAll('[data-ms]')) b.addEventListener('click', () => go(b.dataset.ms, Store.space.d || 1)); for (const b of document.querySelectorAll('[data-msdim]')) b.addEventListener('click', () => go(Store.space.k, Number(b.dataset.msdim)));
     const v = this.view = { root: el('div', { class: 'view' }), canvas: el('canvas', { role: 'img', 'aria-label': 'Picture' }), layer: el('div', { class: 'layer' }), cover: el('div', { class: 'cover', hidden: true }, el('span')) };
     v.tools = el('div', { class: 'zoomers' }, zoomButton('+', 'Zoom in', () => this.zoom(0.7)), zoomButton('−', 'Zoom out', () => this.zoom(1 / 0.7)), zoomButton(ICON.home(), 'Reset the view', () => { Store.ws.view = defaultMs(this.mode).view; this.turn = null; Store.notify({ view: true }); })); v.root.append(v.canvas, this.makeHeads(), v.layer, v.cover, v.tools);
-    this.calc = el('div', { class: 'ms-calc' }); this.formula = el('span', { class: 'ms-def' }); this.formula2 = el('span', { class: 'ms-def ms-def2' }); this.words = el('span', { class: 'ms-words' }); this.lead = el('div', { class: 'ms-lead' }, this.formula, this.words); this.lens = el('div', { class: 'lens ms-lens', role: 'tablist', 'aria-label': 'Picture', hidden: true });
+    this.calc = el('div', { class: 'ms-calc' }); this.formula = el('span', { class: 'ms-def' }); this.formula2 = el('span', { class: 'ms-def ms-def2' }); this.lead = el('div', { class: 'ms-lead' }, this.formula); this.lens = el('div', { class: 'lens ms-lens', role: 'tablist', 'aria-label': 'Picture', hidden: true });
     this.views = el('div', { class: 'op-views' }, v.root); this.legend = el('ul', { class: 'legend' }); this.strip = el('div', { class: 'hj', hidden: true }); this.head = el('div', { class: 'ms-head' }, this.lens, this.strip, this.lead); this.nodes = [this.head, this.views, el('footer', { class: 'panel-foot' }, this.legend)];
     new ResizeObserver(() => { const q = this.views.clientWidth + 'x' + this.views.clientHeight; if (this._size && q !== this._size && q !== '0x0' && this.mode) Store.notify({ resize: true }); this._size = q; }).observe(this.views); this.pointer(v);
   },
@@ -8050,16 +8123,16 @@ const Meas = Object.assign(Object.create(Ops), {
   build() {
     const mode = this.mode, S = SPACES[mode], d = S.d, k = S.k, ws = Store.ws, v = NAMES3.slice(0, d), args = ['(', ...v.flatMap((q, i) => (i ? [', ', it(q)] : [it(q)])), ') =']; this.fields = []; this.fixed = []; this.pickers = []; this.sg = null; this.prog = null; this.say = el('div', { class: 'say' }); this.hint = el('p', { class: 'ms-phone' }); this.lead._t = null; let kids; const f = (lead, path, label, o) => this.field(lead, path, label, o), P = d === 1 ? { pick: 'u' } : null, X = () => f([up('Ω'), ' ='], 'X', 'The space Ω', P);
     if (k === 'set') kids = [this.card(MSC.main, '', el('p', { class: 'ms-triple' }, 'Choose the three parts of (', up('Ω'), ', ', scrF(), ', ', it('μ'), '):'), el('p', { class: 'ms-part' }, 'The set ', up('Ω')), X(), el('p', { class: 'ms-part' }, 'The σ-algebra ', scrF()), this.sigmaRow(), el('p', { class: 'ms-part' }, 'The measure ', it('μ')), this.picker('mu', 'μ')), this.card(MSC.A, 'A', f([it('A'), ' ='], 'A', 'The set A', P)), this.card(MSC.B, 'B', f([it('B'), ' ='], 'B', 'The set B', P), el('p', { class: 'note' }, 'Join sets with ', el('code', { text: 'U' }), ', cut them with ', el('code', { text: '&' }), ', subtract with ', el('code', { text: '\\' }), d === 1 ? '. ' : '.', ...(d === 1 ? ['The menu ℚ ℤ ℕ has common sets.'] : [])))];
-    if (k === 'int') kids = [el('p', { class: 'op-intro' }, 'How do you integrate with a measure? Replace ', it('f'), ' by a function with only ', it('N'), ' values. Then the integral is a sum of ', it('N'), ' rectangles. Let ', it('N'), ' grow, and the sum tends to ∫ ', it('f'), ' d', it('μ'), '.'), this.card(MSC.main, 'f', X(), f([it('f'), ...args], 'f', 'The function f', { echo: true })), this.card(MSC.A, 'μ', this.picker('mu', 'μ')), this.card(MSC.B, 'ν', this.picker('nu', 'ν'))];
-    if (k === 'lim') kids = [el('p', { class: 'op-intro' }, 'Does it matter whether you take the limit before or after the integral? Move ', it('n'), ' and compare the two numbers. Try each example, and guess first.'), this.card(MSC.main, 'μ', X(), this.picker('mu', 'μ')), this.card(OPC.z, 'f', f([it('f'), el('sub', {}, it('n')), '(', it('x'), ') ='], 'f', 'The functions f_n', { echo: true }), el('p', { class: 'note' }, el('code', { text: 'ind(x < 1/n)' }), ' is 1 where the condition holds and 0 elsewhere.'), this.chips(MS_LIMCHIPS.map((t) => [{ 'xⁿ on': 'xⁿ', Growing: 'min(n, 1/√x)', 'The typewriter': 'Typewriter' }[t] || t, () => this.load(t)])))];
+    if (k === 'int') kids = [el('p', { class: 'op-intro' }, 'Replace ', it('f'), ' by ', it('s'), el('sub', {}, it('N')), ', which has only ', it('N'), ' values. Its integral is a sum of ', it('N'), ' rectangles. For ', it('N'), ' → ∞ the sum tends to ∫ ', it('f'), ' d', it('μ'), '.'), this.card(MSC.main, 'f', X(), f([it('f'), ...args], 'f', 'The function f', { echo: true })), this.card(MSC.A, 'μ', this.picker('mu', 'μ')), this.card(MSC.B, 'ν', this.picker('nu', 'ν'))];
+    if (k === 'lim') kids = [el('p', { class: 'op-intro' }, 'May the limit go inside the integral? Guess first, then let ', it('n'), ' → ∞.'), this.card(MSC.main, 'μ', X(), this.picker('mu', 'μ')), this.card(OPC.z, 'f', f([it('f'), el('sub', {}, it('n')), '(', it('x'), ') ='], 'f', 'The functions f_n', { echo: true }), this.ind = el('p', { class: 'note' }, el('code', { text: 'ind( )' }), ' is 1 where the condition holds and 0 elsewhere.'), this.chips(MS_LIMCHIPS.map((t) => [{ 'xⁿ on': 'xⁿ', Growing: 'min(n, 1/√x)', 'The typewriter': 'Typewriter' }[t] || t, () => this.load(t)])))];
     if (k === 'dec') kids = [this.card(MSC.main, '', el('p', { class: 'ms-part' }, 'The set ', up('Ω')), X(), el('p', { class: 'ms-part' }, 'The signed measure ', it('μ')), this.picker('mu', 'μ')), ...(ws.pic === 'jordan' ? [this.card(MSC.A, 'A', f([it('A'), ' ='], 'A', 'The set A', P))] : [])];
     this.lensBar(); this.lead.hidden = k === 'dec';
-    this.sheet.replaceChildren(...kids, el('div', { class: 'op-say' }, el('h2', { text: 'What you see' }), this.hint, this.say)); this._say = this._tab = this._read = this._leg = null; this.kept = {}; this.line = null; for (const q of this.fields) { q.input.value = this.get(q.path); requestAnimationFrame(() => Rows.grow(q.input)); } this.head.hidden = k === 'set'; this.buildControls();
+    this.sheet.replaceChildren(...kids, ...(k === 'int' || k === 'lim' ? [this.hint, el('div', { class: 'op-say' }, this.say)] : [el('div', { class: 'op-say' }, el('h2', { text: 'What you see' }), this.say)])); this._say = this._tab = this._read = this._leg = null; this.kept = {}; this.line = null; for (const q of this.fields) { q.input.value = this.get(q.path); requestAnimationFrame(() => Rows.grow(q.input)); } this.head.hidden = k === 'set'; this.buildControls();
   },
   panel() {
     const C = this.C; for (const f of this.fields) { const v = this.get(f.path), err = C.err[f.path] || ''; if (f.input.value !== v) { f.input.value = v; Rows.grow(f.input); } if (f.pick) f.pick.now(v); if (f.err.textContent !== err) f.err.textContent = err; f.err.hidden = !err; f.fault.hidden = true; f.line.classList.toggle('bad', !!err); f.input.setAttribute('aria-invalid', String(!!err)); if (f.echo) { const t = C.tex[f.path]; f.echo.hidden = !t || !!err; if (t) Tex.set(f.echo, t, v); } } this.pickersNow(); this.sigmaNow();
     const say = C.ok ? this[{ set: 'saySet', int: 'sayInt', lim: 'sayLim', dec: 'sayDec' }[C.k]](C, this.D).filter(Boolean) : [], sig = JSON.stringify(say); if (sig !== this._say) { this._say = sig; this.say.replaceChildren(...say.map((t) => el('p', {}, subn(t)))); } this.say.parentNode.hidden = !say.length; const S = SPACES[this.mode], label = MS_NAME[S.k] + (S.k === 'lim' ? '' : ' on ' + RN[S.d]); if ($('grabText').textContent !== label) $('grabText').textContent = label;
-    if (S.k === 'int' && C.ok) this.define(); if (S.k === 'lim') this.ask1();
+    if (S.k === 'int' && C.ok) this.define(); if (S.k === 'lim') { this.ask1(); this.ind.hidden = !/\bind\s*\(/.test(Store.ws.f); }
   },
 
   /* ---------- what the reader should notice ---------- */
@@ -8095,7 +8168,7 @@ const Meas = Object.assign(Object.create(Ops), {
     const S = this.here(), C = this.C, ws = Store.ws, items = []; if (C.ok && this.D) {
       if (S.k === 'dec') items.push(...this.decLegend(C));
       if (S.k === 'set' && S.d > 1) { const t = (this.KEYS.find(([k]) => k === ws.pick) || this.KEYS[0])[1]; const sg = !!C.M[0].signed, kind = sg && S.d === 2 ? 'curve' : 'disc'; if (sg) items.push(['disc', MsDraw.SIGN.pos, 'μ is positive'], ['disc', MsDraw.SIGN.neg, 'μ is negative']); items.push([kind, MSC.A, 'A']); if (C.B) items.push([kind, MSC.B, 'B'], ...(sg ? [] : [['disc', MSC.both, 'A ∩ B']])); if (C.G.length && S.d === 2) items.push(['curve', '#5B6B7A', 'edges of the atoms of ℱ']); items.push(['out', INK.out, 'strong colours: ' + (C.B || ws.pick === 'co' ? t : 'A')]); const u = this.D.unit || (this.D.dots && this.D.dots.unit); if (u) items.push(['mote', OPC.edge, 'one dot: mass ' + fmt(u, 4)]); if (S.d === 2 && !C.X.all) items.push(['out', INK.out, 'outside Ω']); }
-      if (S.k === 'int') { const inf = ws.N === 'inf'; items.push(['disc', MSC.strip, inf ? (S.d === 3 ? 'values of f' : S.d === 2 ? 'volume under f' : 'area under f') : 'simple function sɴ']); if (C.neg && S.d < 3) items.push(['disc', MSC.pit, 'below 0: subtracted']); C.M.forEach((M, m) => items.push(['disc', this.tint(m).color, 'rectangles for ' + M.name])); if (C.M.some((M) => M.signed)) items.push(['disc', MSC.neg, 'negative measure: subtracted']); if (S.d > 1) C.M.forEach((M, m) => { if (M.signed) items.push(['disc', this.tint(m).color, M.name + ' is positive'], ['disc', MSC.neg, M.name + ' is negative']); else if (!this.pure(M)) items.push(['mote', this.tint(m).color, 'where ' + M.name + ' has its mass']); }); if (!inf) items.push(['disc', '#D5E3EC', C.M.some((M) => M.signed) ? 'pale: what f gives' : 'pale: still missing']); }
+      if (S.k === 'int') { const inf = ws.N === 'inf'; items.push(['disc', MSC.strip, inf ? (S.d === 3 ? 'values of f' : S.d === 2 ? 'volume under f' : 'area under f') : 'simple function sɴ']); if (C.neg && S.d < 3) items.push(['disc', MSC.pit, 'below 0: subtracted']); if (C.M.some((M) => M.signed)) items.push(['disc', MSC.neg, 'negative measure: subtracted']); if (S.d > 1) C.M.forEach((M, m) => { if (M.signed) items.push(['disc', this.tint(m).color, M.name + ' is positive'], ['disc', MSC.neg, M.name + ' is negative']); else if (!this.pure(M)) items.push(['mote', this.tint(m).color, 'where ' + M.name + ' has its mass']); }); if (!inf) items.push(['disc', '#D5E3EC', C.M.some((M) => M.signed) ? 'pale: what f gives' : 'pale: still missing']); }
       if (S.k === 'lim') { items.push(['curve', OPC.edge, 'fₙ and ∫ fₙ dμ']); if (this.D.q.has) items.push(['curve', this.RED, 'limit f(x) = lim fₙ(x)']); if (ws.sup) items.push(['out', INK.out, 'below g = sup |fₙ|']); } }
     this.nodes[2].hidden = !items.length; this.nodes[2].classList.toggle('ms-spare', S.k === 'int'); const sig = JSON.stringify(items); if (sig !== this._leg) { this._leg = sig; this.legend.replaceChildren(...items.map(([k, c, t]) => el('li', {}, legendSwatch(k, c), el('span', {}, subn(t))))); }
   },
@@ -8118,7 +8191,7 @@ const Meas = Object.assign(Object.create(Ops), {
   },
   examples(btn) { const mode = this.mode, k = SPACES[mode].k, body = el('div'), part = (ws) => (k === 'set' ? ['μ = ' + ws.mu + (ws.signed.length ? ' (signed)' : ''), ws.sig === 'gen' && 'ℱ from ' + ws.gen, ws.sig === 'pow' && 'ℱ: power set', ws.sig === 'triv' && 'ℱ = {∅, Ω}', 'A = ' + ws.A, ws.B && 'B = ' + ws.B] : k === 'dec' ? ['μ = ' + ws.mu, ws.pic === 'jordan' && 'A = ' + ws.A] : k === 'int' ? ['f = ' + ws.f, 'μ = ' + ws.mu, ws.nu && 'ν = ' + ws.nu] : ['f_n = ' + ws.f]).filter(Boolean).join('   |   '); for (const g of MS_EXAMPLES[mode]) { body.append(el('h2', { text: g.group })); for (const ex of g.items) body.append(menuItem(ex.name, () => this.load(ex.name), part(msFromExample(mode, ex.put)))); } Pop.open(btn, body, 400); },
   help() {
-    const S = SPACES[this.mode], d = S.d, own = { dec: this.decHelp(d), set: [el('h3', { text: 'Sets' }), d === 1 ? bullets(['Intervals ', ['[0, 2)'], ', points ', ['{0, 1, 2}'], ', conditions ', ['x^2 < 2'], ' and the sets ', ['R'], ', ', ['Q'], ', ', ['Z'], ', ', ['N'], ' = {1, 2, 3, …}, ', ['N0'], ', ', ['2Z'], ' (even), ', ['2Z + 1'], ' (odd), ', ['primes'], ' and ', ['C'], ' (Cantor). The menu ℚ ℤ ℕ types them for you.'], ['Join with ', ['U'], ', cut with ', ['&'], ', subtract with ', ['\\'], '. For example ', ['[0, 1] \\ Q'], '.']) : bullets(['Conditions in ', [NAMES3.slice(0, d).join(', ')], ', joined by ', ['and'], ' and ', ['or'], '; boxes ', [Array(d).fill('[0, 1]').join(' x ')], '; points ', [d === 2 ? '{(0, 0), (1, 2)}' : '{(0, 0, 0)}'], '.'], ['Join sets with ', ['U'], ', cut with ', ['&'], ', subtract with ', ['\\'], '.'])], int: [el('h3', { text: 'How the integral is defined' }), bullets('A simple function takes only finitely many values. Its integral is a finite sum of rectangles, and for that one needs only the measure of sets.', subn('For f ≥ 0 this page uses the simple function sɴ. It takes the values h, 2h, …, Nh (and 0), where Nh is the largest value of f. At every point sɴ is the largest of them that is not above f.'), subn('The layer between (k − 1)h and kh lies over the set {f ≥ kh}. The rectangle next to it has the same height h, and its length is the measure of that set. So the area of all rectangles is ∫ sɴ dμ.'), subn('For N → ∞ the numbers ∫ sɴ dμ tend to ∫ f dμ. In books ∫ f dμ is the least upper bound of the integrals of all simple functions between 0 and f. That is the same number.'), 'Where f is negative, the same is done with −f, and the result is subtracted. That makes sense unless both parts are ∞.', subn('If f is unbounded there is no largest value. Then h gets smaller and Nh larger at the same time.'), 'With twice as many values the old layers stay, and new ones fill the gaps. So from N to 2N the sum for f ≥ 0 can only grow. From N to N + 1 all heights change, and it may dip a little. In any case f is less than h away from sɴ.'), el('h3', { text: 'The picture' }), bullets(d === 3 ? 'In space the graph of f cannot be drawn. So Ω is cut open, and the colours show the values of the simple function. Every layer is drawn as a round disc instead. The area of the disc is the measure of the solid {f ≥ kh}, so the volume of the tower is ∫ sɴ dμ.' : d === 2 ? 'The small map shows the layers from above. Dots mark where a measure other than area has its mass.' : 'The strips below the graph show where each measure puts its mass. A dot is a point with mass.', 'Below you see the sums for all N, and as a dashed line the integral they tend to.', ['f may use ', ['ind(x > 1)'], ', which is 1 where the condition holds and 0 elsewhere' + (d === 1 ? ', and ' : '.'), ...(d === 1 ? [['Q(x)'], ', which is 1 at rational x.'] : [])])], lim: [el('h3', { text: 'Two orders' }), bullets(subn('Limit outside: ∫ fₙ dμ is a number for every n. The question is where these numbers go.'), subn('Limit inside: at every x the numbers fₙ(x) tend to f(x). Then one integrates the function f.'), 'For a finite n, such as n → 12, both sides are the integral of f₁₂. Only n → ∞ can make a difference.', subn('Area gets lost in three ways, or in a mixture of them: it escapes upwards in a thin spike, it moves off to infinity, or it spreads out until it is flat.')), el('h3', { text: 'When both orders agree' }), bullets(subn('Monotone convergence: if 0 ≤ f₁ ≤ f₂ ≤ …, then lim ∫ fₙ dμ = ∫ lim fₙ dμ.'), subn('Dominated convergence: the same holds if fₙ → f and one integrable g satisfies |fₙ| ≤ g for all n. The smallest candidate for g is sup |fₙ|.'), subn('Fatou’s lemma: if all fₙ ≥ 0, then ∫ lim inf fₙ dμ ≤ lim inf ∫ fₙ dμ.'), subn('The limit function and the theorems are tested with finitely many n and x. That gives hints, not proofs.'))] }[S.k];
+    const S = SPACES[this.mode], d = S.d, own = { dec: this.decHelp(d), set: [el('h3', { text: 'Sets' }), d === 1 ? bullets(['Intervals ', ['[0, 2)'], ', points ', ['{0, 1, 2}'], ', conditions ', ['x^2 < 2'], ' and the sets ', ['R'], ', ', ['Q'], ', ', ['Z'], ', ', ['N'], ' = {1, 2, 3, …}, ', ['N0'], ', ', ['2Z'], ' (even), ', ['2Z + 1'], ' (odd), ', ['primes'], ' and ', ['C'], ' (Cantor). The menu ℚ ℤ ℕ types them for you.'], ['Join with ', ['U'], ', cut with ', ['&'], ', subtract with ', ['\\'], '. For example ', ['[0, 1] \\ Q'], '.']) : bullets(['Conditions in ', [NAMES3.slice(0, d).join(', ')], ', joined by ', ['and'], ' and ', ['or'], '; boxes ', [Array(d).fill('[0, 1]').join(' x ')], '; points ', [d === 2 ? '{(0, 0), (1, 2)}' : '{(0, 0, 0)}'], '.'], ['Join sets with ', ['U'], ', cut with ', ['&'], ', subtract with ', ['\\'], '.'])], int: [el('h3', { text: 'How the integral is defined' }), bullets('A simple function takes only finitely many values. Its integral is a finite sum of rectangles, and for that one needs only the measure of sets.', subn('For f ≥ 0 this page uses the simple function sɴ. It takes the values h, 2h, …, Nh (and 0), where Nh is the largest value of f. At every point sɴ is the largest of them that is not above f.'), subn('The layer between (k − 1)h and kh lies over the set {f ≥ kh}. The rectangle next to it has the same height h, and its length is the measure of that set. So the area of all rectangles is ∫ sɴ dμ.'), subn('For N → ∞ the numbers ∫ sɴ dμ tend to ∫ f dμ. In books ∫ f dμ is the least upper bound of the integrals of all simple functions between 0 and f. That is the same number.'), 'Where f is negative, the same is done with −f, and the result is subtracted. That makes sense unless both parts are ∞.', subn('If f is unbounded there is no largest value. Then h gets smaller and Nh larger at the same time.'), 'With twice as many values the old layers stay, and new ones fill the gaps. So from N to 2N the sum for f ≥ 0 can only grow. From N to N + 1 all heights change, and it may dip a little. In any case f is less than h away from sɴ, so what is missing is less than h · μ(Ω).', ...(d === 1 ? [['The function ', ['Q(x)'], ' is 1 at rational and 0 at irrational x. Every interval contains both kinds, so Riemann’s vertical rectangles do not settle. For Lebesgue there is one horizontal rectangle, and its length is the measure of ℚ.']] : [])), el('h3', { text: 'The picture' }), bullets(d === 3 ? 'In space the graph of f cannot be drawn. So Ω is cut open, and the colours show the values of the simple function. Every layer is drawn as a round disc instead. The area of the disc is the measure of the solid {f ≥ kh}, so the volume of the tower is ∫ sɴ dμ. The rectangles below show the same layers from the side.' : d === 2 ? 'The small map shows the layers from above. Dots mark where a measure other than area has its mass.' : 'The strips below the graph show where each measure puts its mass. A dot is a point with mass.', 'Where a measure is negative, the rectangle goes to the left and is subtracted. Where f and the measure are both negative, it is added.', d === 1 ? 'Point at a layer to see over which set it lies and how long that set is.' : 'Point at a rectangle to see its set. Drag the picture to turn it.', 'Below you see the sums for all N, and as a dashed line the integral they tend to.', ['f may use ', ['ind(x > 1)'], ', which is 1 where the condition holds and 0 elsewhere' + (d === 1 ? ', and ' : '.'), ...(d === 1 ? [['Q(x)'], ', which is 1 at rational x.'] : [])])], lim: [el('h3', { text: 'Two orders' }), bullets(subn('Limit outside: ∫ fₙ dμ is a number for every n. The question is where these numbers go.'), subn('Limit inside: at every x the numbers fₙ(x) tend to f(x). Then one integrates the function f.'), 'For a finite n, such as n → 12, both sides are the integral of f₁₂. Only n → ∞ can make a difference.', subn('Area gets lost in three ways, or in a mixture of them: it escapes upwards in a thin spike, it moves off to infinity, or it spreads out until it is flat.'), ['fₙ may use ', ['ind(x < 1/n)'], ', which is 1 where the condition holds and 0 elsewhere.']), el('h3', { text: 'When both orders agree' }), bullets(subn('Monotone convergence: if 0 ≤ f₁ ≤ f₂ ≤ …, then lim ∫ fₙ dμ = ∫ lim fₙ dμ.'), subn('Dominated convergence: the same holds if fₙ → f and one integrable g satisfies |fₙ| ≤ g for all n. The smallest candidate for g is sup |fₙ|.'), subn('Fatou’s lemma: if all fₙ ≥ 0, then ∫ lim inf fₙ dμ ≤ lim inf ∫ fₙ dμ. Area can get lost in the limit, but it cannot appear from nowhere.'), 'These theorems are about positive measures. For a signed μ one uses them for the positive and for the negative part.', 'Tick “Show g” to see sup |fₙ|. If its integral is infinite, dominated convergence cannot help.', subn('The limit function and the theorems are tested with finitely many n and x. That gives hints, not proofs.'))] }[S.k];
     const full = NAMES3.slice(0, d).map((v) => 'd' + v).join(' '); dialog('Help', el('div', {}, own, el('h3', { text: 'Measures' }), bullets('Pick a common measure from the menu, or “Custom” to type your own.', [[full], ' is ' + ['', 'length', 'area', 'volume'][d] + ' (Lebesgue measure). A density stands in front: ', [d === 1 ? '2*x dx' : 'x^2 ' + full], '.'], [[d === 1 ? 'delta(1)' : d === 2 ? 'delta(1, 0)' : 'delta(1, 0, 0)'], ' is a point mass 1. ', [d === 1 ? 'count(Z)' : 'count(Z^' + d + ')'], ' counts the points with whole coordinates, ', ['count'], ' counts all points.'], d === 1 ? [['cantor'], ' is the Cantor measure: its distribution function is the devil’s staircase.'] : [['prod(' + ['dx', 'delta(0)', 'dx'].slice(0, d).join(', ') + ')'], ' is a product of measures on ℝ, here ' + (d === 2 ? 'the length along the x-axis.' : 'the area on the plane y = 0.')], ['Add parts with ', ['+'], ' and multiply them by numbers ≥ 0: ', [full + ' + 3*delta(' + Array(d).fill('0').join(', ') + ')'], '.']), el('h3', { text: 'Positive and signed measures' }), bullets('A positive measure has μ(A) ≥ 0 for every A. That is what “measure” means in most books.', [(S.k === 'dec' ? 'A signed measure may be negative. Join its parts with ' : 'A signed measure may be negative. Choose “Signed”, and join parts with '), ['+'], ' and ', ['-'], ': ', [full + ' - 2*delta(' + Array(d).fill('0').join(', ') + ')'], '. A density may change its sign.'], 'It may take one of the values ∞ and −∞, but not both. Otherwise one could find two sets whose union would need ∞ − ∞.', ...(S.k === 'set' ? [] : ['The integral for a signed μ is the one for its positive part minus the one for its negative part.'])), ...(S.k === 'set' ? [el('h3', { text: 'The σ-algebra ℱ' }), bullets('ℱ is the family of all subsets of Ω that have a size. It contains Ω, and with a set its complement, and with countably many sets their union.', 'Borel sets: the usual choice. Every set that can be typed here is a Borel set.', 'Power set: all subsets. For point masses and counting measures this is fine. Lebesgue measure cannot be extended to all subsets of ℝ in such a way that it stays countably additive and shifting a set keeps its size. Vitali’s sets show that.', ['Generated: type up to four sets, separated by ', [';'], '. ℱ is then the smallest σ-algebra that contains them. Its smallest pieces are called atoms, and its sets are the unions of atoms.'], 'A set that cuts an atom in two is not in ℱ, so it has no size. The page then shows the largest set of ℱ inside it and the smallest one around it.', ...(d > 1 ? ['Whether a set belongs to ℱ is judged from many points. If two sets differ only in a curve or in a few points, that can be missed.'] : []))] : []), el('h3', { text: 'Accuracy' }), bullets(d === 1 ? 'On ℝ intervals, points, ℚ and the Cantor set are treated exactly. Densities are integrated numerically.' : 'Numbers with ≈ are calculated numerically. Usually the first ' + (d === 2 ? 'four' : 'three') + ' digits are right.', 'Whether a value is ∞ is judged from how the parts far out or close to a singular point grow. Very slow growth can be misjudged.')));
   }
 });
@@ -8248,7 +8321,7 @@ Object.assign(Meas, {
   fillMenu(P, signed) {
     const d = SPACES[this.mode].d, opt = (q) => el('option', { value: q.id, text: q.name }), list = (signed ? MS_SIGNED : MS_KNOWN)[d], a = list.filter((q) => !q.prob), b = list.filter((q) => q.prob); P.signed = signed; P.id = null;
     P.select.replaceChildren(...[P.key === 'nu' ? el('option', { value: 'none', text: 'None: show only μ' }) : null, el('optgroup', { label: signed ? 'Signed measures' : 'Common measures' }, a.map(opt)), b.length ? el('optgroup', { label: 'Probability' }, b.map(opt)) : null, el('optgroup', { label: 'Other' }, el('option', { value: 'custom', text: 'Custom: type your own …' }))].filter(Boolean));
-    P.kinds.forEach((k, i) => k.setAttribute('aria-pressed', String(Boolean(i) === signed))); P.rule.replaceChildren(it(P.name), '(', it('A'), signed ? ') may be negative' : ') ≥ 0 for every ', signed ? '' : it('A'));
+    P.kinds.forEach((k, i) => k.setAttribute('aria-pressed', String(Boolean(i) === signed))); P.rule.replaceChildren(it(P.name), '(', it('A'), signed ? ') may be negative' : ') ≥ 0 for every ', signed ? '' : it('A')); P.rule.hidden = !signed && SPACES[this.mode].k !== 'set';
     P.tip.replaceChildren('For example ', ...(signed ? ['', ['dx - 2*delta(1)', 'x dx', 'delta(0) - cantor'], ['dx dy - delta(1, 0)', 'x*y dx dy', 'prod(dx, delta(0) - delta(1))'], ['dx dy dz - delta(0, 0, 0)', 'z dx dy dz']] : ['', ['2*x dx', 'delta(1)', 'count(N)', 'cantor'], ['x^2 dx dy', 'delta(1, 0)', 'count(Z^2)', 'prod(dx, delta(0))'], ['z^2 dx dy dz', 'delta(0, 0, 0)', 'count(Z^3)']])[d].flatMap((t, k) => [k ? ', ' : '', el('code', { text: t })]), '. ', ...(signed ? ['Join parts with ', el('code', { text: '+' }), ' and ', el('code', { text: '-' })] : ['Add parts with ', el('code', { text: '+' })]), '.');
   },
   /* the start values of a menu entry; for a density they depend on whether Ω goes on for ever */
@@ -8396,23 +8469,27 @@ Object.assign(Meas, {
     const D = { h, K, G: null, P, some: (k) => k <= Kp && -k <= Kn }; D.paint = (g) => { MsDraw.body(g, S0); g.fillStyle = '#fff'; g.fillRect(R.L.x, R.L.y, R.L.w, 22); MsDraw.title(g, R.L, '', this.head1(R.L.w), OPC.edge); P.forEach((p, m) => { MsDraw.rectangles(g, p); if (cakes[m]) MsDraw.cake(g, cakes[m]); else { g.fillStyle = '#fff'; g.fillRect(up[m].x, up[m].y, up[m].w, up[m].h); } MsDraw.title(g, R.M[m], p.name, (R.wide ? 'Volume ' : '') + this.caption(m), p.ink); }); if (S) MsDraw.road(g, S); this.lines(g, R); }; return D;
   },
 
-  /* ---------- the idea in one line, above the picture ---------- */
+  /* ---------- the formula above the picture ---------- */
   define() {
-    const neg = this.C.neg, minus = this.C.M.some((M) => M.signed), key = neg + '|' + minus; if (this.lead._t === key) return; this.lead._t = key; const t = neg ? ['\\int s_N\\,d\\mu = \\sum_{k=1}^{N} h\\,\\bigl(\\mu(\\{f \\ge kh\\}) - \\mu(\\{f \\le -kh\\})\\bigr) \\to \\int f\\,d\\mu', '∫ s_N dμ = Σ h (μ({f ≥ kh}) − μ({f ≤ −kh})) → ∫ f dμ'] : ['\\int s_N\\,d\\mu = \\sum_{k=1}^{N} h\\cdot\\mu(\\{f \\ge kh\\}) \\to \\int f\\,d\\mu', '∫ s_N dμ = Σ h · μ({f ≥ kh}) → ∫ f dμ'], w = neg ? ['The simple function ', it('s'), el('sub', {}, it('N')), ' takes only ', it('N'), ' values on each side of 0. So its integral is a finite sum of rectangles. Those below 0 are subtracted.'] : ['The simple function ', it('s'), el('sub', {}, it('N')), ' takes only ', it('N'), ' values besides 0, each ', it('h'), ' above the one before. So its integral is a finite sum: rectangles of height ', it('h'), ', as long as the measure of the set where ', it('f'), ' reaches them.']; if (minus) w.push(' Where the measure is negative, they go to the left and count as negative.');
-    Tex.set(this.formula, t[0], t[1], 0); this.words.replaceChildren(...w); this.hint.replaceChildren(this.formula2, ...this.words.cloneNode(true).childNodes); Tex.set(this.formula2, t[0], t[1], 0);
+    const neg = this.C.neg, key = String(neg); if (this.lead._t === key) return; this.lead._t = key; const t = neg ? ['\\int s_N\\,d\\mu = \\sum_{k=1}^{N} h\\,\\bigl(\\mu(\\{f \\ge kh\\}) - \\mu(\\{f \\le -kh\\})\\bigr) \\to \\int f\\,d\\mu', '∫ s_N dμ = Σ h (μ({f ≥ kh}) − μ({f ≤ −kh})) → ∫ f dμ'] : ['\\int s_N\\,d\\mu = \\sum_{k=1}^{N} h\\cdot\\mu(\\{f \\ge kh\\}) \\to \\int f\\,d\\mu', '∫ s_N dμ = Σ h · μ({f ≥ kh}) → ∫ f dμ'];
+    Tex.set(this.formula, t[0], t[1], 0); this.hint.replaceChildren(this.formula2); Tex.set(this.formula2, t[0], t[1], 0);
   },
+  /* Only what the picture does not show by itself, in one line each. Everything else is in the help. */
   sayInt(C, D) {
-    if (!D) return []; const ws = Store.ws, N = ws.N, inf = N === 'inf', q = this.scale(), h = D.h, T = C.M.map((_, m) => this.total(m)), s = (v) => this.show(v), out = [], one = C.d === 1, name = 's' + (inf ? '' : this.low(N)), whole = C.M.map((M, m) => { const q = this.whole(m); return q && (M.signed ? q.p + q.n : q.v); }), some = C.M.filter((M) => M.signed), size = (M) => (M.signed ? '|' + M.name + '|' : M.name), first = C.M.map((_, m) => this.sum(m, 1)), near = (a, b) => a !== undefined && b !== undefined && Math.abs(a - b) < 1e-9 * (1 + Math.abs(b)), ready = T.every((t) => t.v !== undefined), exact = ready && !q.open && T.every((t, m) => isFinite(t.v) && near(first[m].p, t.p) && near(first[m].n, t.n));
-    if (some.length) out.push((some.length > 1 ? 'μ and ν are signed measures' : some[0].name + ' is a signed measure') + '. A set on which it is negative gives a rectangle to the left of the line, and its area is subtracted.' + (C.neg ? ' Below 0 and to the left there are two minus signs, so that area is added.' : ''));
-    if (exact) out.push('Nothing is missing from the start: the simple function s₁ already equals f' + (C.f.own ? '' : ', apart from a null set') + '.');
-    else if (inf) out.push('For N → ∞ the steps get as fine as you like, and sɴ(x) → f(x) at every point. The rectangles merge into one shape' + (T.every((t) => t.v === t.v) ? ', and its area is the integral of f' + (some.length ? ', with the area to the left counted as negative.' : '.') : '.'));
-    else if (q.open) out.push('f is unbounded. So with N two things happen: the steps get finer, and the values reach higher. ' + name + ' goes up to ' + fmt(h * D.K, 4) + ' in steps of ' + fmt(h, 4) + '.');
-    else { const lim = whole.map((v, m) => (v !== undefined && isFinite(v) ? [size(C.M[m]), v] : null)); out.push('f is less than ' + fmt(h, 4) + ' away from ' + name + '.' + (lim.every(Boolean) && lim.length ? (some.length ? ' So the sums are off by less than ' : ' So the pale part, which is still missing, has an area below ') + lim.map(([n, v]) => fmt(h, 4) + ' · ' + n + '(Ω) = ' + s(Number((h * v).toPrecision(3)))).join(' and ') + '.' + (some.length ? ' Here |' + some[0].name + '| counts negative mass as positive too.' : '') + ' Twice as many values halve this bound.' : ' Twice as many values halve this distance.')); }
-    if (C.M.length > 1) { const a = T[0].v, b = T[1].v; out.push('Both measures get the same function and the same layers. Only the lengths of the rectangles differ' + (a - a === 0 && b - b === 0 ? (Math.abs(a - b) < 1e-6 * (1 + Math.abs(a)) ? '. The integrals happen to agree here.' : ', and that is why the integrals differ: ' + s(a) + ' for μ and ' + s(b) + ' for ν.') : '.')); }
-    if (one) C.M.forEach((M, m) => { const at = D.cells.filter((c) => c.atom && c.m[m] && c.k !== null), rest = D.cells.some((c) => !c.atom && Math.abs(c.m[m]) > 1e-12); if (!at.length) { if (M.parts.some((p) => p.bases && p.bases[0].t === 'cantor')) out.push('The Cantor measure lives on a set of length 0. For ' + M.name + ' only the part of a layer over that set counts.'); return; } if (at.length === 1) out.push('The point ' + fmt(at[0].a, 4) + ' has ' + M.name + '-mass ' + fmt(at[0].m[m], 4) + '. ' + (rest ? 'Every rectangle up to the height f(' + fmt(at[0].a, 4) + ') = ' + fmt(at[0].va, 4) + (at[0].m[m] < 0 ? ' is shorter by ' + fmt(-at[0].m[m], 4) + (D.P[m].T && D.P[m].T.some((v) => v < 0) ? ', and can so become negative.' : '.') : ' is longer by that.') : 'All other points count nothing, so ∫ f d' + M.name + ' is just ' + (Math.abs(at[0].m[m] - 1) < 1e-12 ? '' : Math.abs(at[0].m[m] + 1) < 1e-12 ? '−' : fmt(at[0].m[m], 4) + '·') + 'f(' + fmt(at[0].a, 4) + ') = ' + fmt(at[0].m[m] * at[0].va, 5) + '.')); else if (!rest) out.push('For ' + M.name + ' a rectangle is as long as the ' + (at.every((c) => Math.abs(c.m[m] - 1) < 1e-12) ? 'number of marked points' : 'mass of the marked points') + ' that the layer reaches, and the integral is a sum: ∫ f d' + M.name + ' = Σ f(x)·' + M.name + '({x}).'); });
-    C.M.forEach((M, m) => { const t = T[m], F = this.tails(m, 1), F2 = this.tails(m, -1); if (M.signed && t.v !== undefined && t.v !== t.v) out.push('For ' + M.name + ' there is infinitely much area that counts as positive and infinitely much that counts as negative, and ∞ − ∞ has no meaning. So f has no integral with respect to ' + M.name + '.'); else if (t.p === Infinity && t.n === Infinity) out.push('For ' + M.name + ' the part above 0 and the part below 0 both have area ∞, and ∞ − ∞ has no meaning. So f has no Lebesgue integral here, even if the areas would cancel out from left to right.'); else if (t.v === Infinity || t.v === -Infinity) out.push('∫ f d' + M.name + ' = ' + s(t.v) + ': ' + ((F && Math.abs(F[1]) === Infinity) || (F2 && Math.abs(F2[1]) === Infinity) ? 'a set where |f| stays above a positive height already has infinite measure.' : 'the sums ∫ sɴ d' + M.name + ' grow beyond every bound.')); });
-    if (C.f && C.f.own) out.push('Q(x) is 1 at rational and 0 at irrational x. Every interval contains both kinds, so Riemann’s vertical rectangles do not settle. For Lebesgue there is one horizontal rectangle, and its length is the measure of ℚ.'); if (one && C.X.box.some((r) => !isFinite(r[0]) || !isFinite(r[1])) && D.span) out.push('Ω goes on beyond the picture, which shows ' + fmt(D.span[0], 4) + ' ≤ x ≤ ' + fmt(D.span[1], 4) + '. The rectangles and numbers are for all of Ω.');
-    if (C.d === 3) out.push('Left: Ω is cut open. Every colour is one value of ' + (inf ? 'f' : name) + '. Right: every layer is a round disc, ' + (inf ? 'infinitely thin' : fmt(h, 3) + ' high') + ', and the area of the disc is the measure of the solid where f reaches that height. So the volume of the tower is ' + (inf ? '∫ f dμ' : '∫ ' + name + ' dμ') + '.' + (some.length ? ' A dark pink disc stands for a negative measure, and its volume is subtracted.' : '') + ' The rectangles below show the same layers from the side, with the areas as lengths.'); out.push((inf ? '' : one ? 'Point at a layer to see over which set it lies and how long that set is. ' : 'Point at a rectangle to see its set. ') + (C.d > 1 ? 'Drag the picture to turn it.' : '')); return out;
+    if (!D) return []; const q = this.scale(), T = C.M.map((_, m) => this.total(m)), s = (v) => this.show(v), out = [], one = C.d === 1, some = C.M.filter((M) => M.signed).map((M) => M.name), first = C.M.map((_, m) => this.sum(m, 1)), near = (a, b) => a !== undefined && b !== undefined && Math.abs(a - b) < 1e-9 * (1 + Math.abs(b)), exact = !q.open && T.every((t, m) => t.v !== undefined && isFinite(t.v) && near(first[m].p, t.p) && near(first[m].n, t.n));
+    C.M.forEach((M, m) => { const t = T[m]; if ((t.v !== undefined && t.v !== t.v) || (t.p === Infinity && t.n === Infinity)) out.push('∫ f d' + M.name + ' is not defined: ∞ − ∞ has no meaning.'); else if (t.v === Infinity || t.v === -Infinity) out.push('∫ f d' + M.name + ' = ' + s(t.v) + ': the area grows beyond every bound.'); });
+    if (some.length) out.push('Where ' + some.join(' or ') + ' is negative, the rectangle goes to the left and ' + (C.neg ? 'changes its sign.' : 'is subtracted.'));
+    if (C.f && C.f.own) out.push('Riemann’s sums do not settle for Q(x). Lebesgue needs only one rectangle, as long as the measure of ℚ.');
+    if (C.M.length > 1) out.push('Same layers for μ and ν: only the lengths of the rectangles differ.');
+    if (one) C.M.forEach((M, m) => {
+      const at = D.cells.filter((c) => c.atom && c.m[m] && c.k !== null), rest = D.cells.some((c) => !c.atom && Math.abs(c.m[m]) > 1e-12), n = M.name;
+      if (!at.length) { if (M.parts.some((p) => p.bases && p.bases[0].t === 'cantor')) out.push(n + ' lives on the Cantor set, which has length 0.'); return; } const a = at[0], w = a.m[m];
+      if (at.length > 1) { if (!rest) out.push('For ' + n + ' the integral is a sum: ∫ f d' + n + ' = Σ f(x)·' + n + '({x}).'); }
+      else out.push(rest ? 'The point ' + fmt(a.a, 4) + ' has ' + n + '-mass ' + fmt(w, 4) + ', so rectangles up to f(' + fmt(a.a, 4) + ') are ' + fmt(Math.abs(w), 4) + (w < 0 ? ' shorter.' : ' longer.') : 'All mass of ' + n + ' sits at ' + fmt(a.a, 4) + ', so ∫ f d' + n + ' = ' + (Math.abs(w - 1) < 1e-12 ? '' : Math.abs(w + 1) < 1e-12 ? '−' : fmt(w, 4) + '·') + 'f(' + fmt(a.a, 4) + ') = ' + fmt(w * a.va, 5) + '.');
+    });
+    if (exact) out.push('f is simple itself, so s₁ = f' + (C.f.own ? '' : ' (up to a null set)') + '.'); else if (q.open) out.push('f is unbounded: with N the steps get finer and reach higher.');
+    if (C.d === 3) out.push('Each layer is drawn as a disc. Its area is the measure of the solid {f ≥ kh}.');
+    return out.slice(0, 2).concat(one && C.X.box.some((r) => !isFinite(r[0]) || !isFinite(r[1])) && D.span ? ['The picture shows ' + fmt(D.span[0], 4) + ' ≤ x ≤ ' + fmt(D.span[1], 4) + ', the numbers are for all of Ω.'] : []);
   },
   /* the line of numbers under the picture */
   readInt(C, D) {
@@ -8457,8 +8534,8 @@ Object.assign(Meas, {
     if (C.done === undefined) C.done = false; if (inf) C.done = true;
     /* the same heights for every n, so that the pictures do not jump */
     const nice = (v) => { const e = Math.pow(10, Math.floor(Math.log10(v))); return [1, 1.5, 2, 3, 4, 5, 6, 8, 10].map((k) => k * e).find((k) => k >= v * 0.999) || v; }, [y0, y1] = this.memo('tall', JSON.stringify([C.key, win]), () => { let hi = 0, lo = 0; const P = pts || xs.filter((_, k) => k % 6 === 3), run = (f, p) => { const l = P.map((x) => (pts || on(x) ? f(x) : NaN)).filter((v) => v - v === 0).sort((a, b) => a - b); if (!l.length) return; hi = Math.max(hi, l[Math.floor(p * (l.length - 1))]); lo = Math.min(lo, l[Math.floor((1 - p) * (l.length - 1))]); }; for (const k of [1, 2, 3, 4]) run((x) => at(x, k), 1); for (const k of [6, 9, 14, 20, 30]) run((x) => at(x, k), 0.97); run(lim, 0.985); const t = nice(Math.max(hi, 0.1)); return [lo < -1e-9 ? -nice(-lo) * 1.08 : -0.02 * t, t * 1.08]; });
-    const sh = H >= 300 ? Math.round(clamp(H * 0.32, 110, 190)) : 0, side = W >= 340, over = side && W < 620 ? 94 : 0, R = side ? [0, 1].map((k) => ({ x: k * W / 2, y: over, w: W / 2, h: H - sh - over })) : [0, 1].map((k) => ({ x: 0, y: k * (H - sh) / 2, w: W, h: (H - sh) / 2 })), probe = (pts || Array.from({ length: 9 }, (_, k) => win[0] + (win[1] - win[0]) * (k + 0.5 + 0.0731) / 9)).filter((x) => pts || on(x)).map((x) => ({ x, v: at(x, n), f: lim(x) })), base = { xs, y0, y1, win, points: pts }, A = Object.assign({ R: R[0], now, old, sup: pts ? null : S, stemSup: pts && S, side: 'out', up: over ? 12 : 54, note: inf ? 'Drawn with n = 1000' + (W < 760 ? '' : q.has && !this.same(q) && isFinite(q.to) && q.pos ? { up: ': the area sits in a thin, tall spike', away: ': the area is far outside the picture', flat: ': the area is flat and very wide' }[this.gone()] || '' : '') : '' }, base), B = Object.assign({ R: R[1], now: inf ? null : now, lim: q.has ? L : null, probe, side: 'in', up: over ? 12 : 54, note: q.has || !inf ? '' : 'fₙ(x) does not settle. There is no limit function to integrate.' }, base);
-    const val = (v) => this.show(Number(v.toPrecision(4))), brief = W < 760, stops = this.STOPS.map((k) => (k === 'inf' ? '∞' : String(k))), step = this.STOPS.indexOf(ws.n), T = sh ? { R: { x: 0, y: H - sh, w: W, h: sh }, stops, units: this.UNITS, at: step, letter: 'n', later: C.done, title: W < 520 ? 'Dots: ∫ fₙ dμ' + (q.has ? '. Red: ∫ lim fₙ dμ' : '') : 'The two answers. Dots: ∫ fₙ dμ' + (q.has ? '. Red line: ∫ lim fₙ dμ' : ''), series: [{ color: OPC.z, ink: OPC.edge, vals: q.I, to: q.to, goal: q.has ? q.L : undefined, line: '#B3261E', lineInk: '#B3261E', say: q.has ? '∫ lim fₙ dμ = ' + val(q.L) : '', also: C.done && isFinite(q.to) ? [q.to, 'lim ∫ fₙ dμ ≈ ' + val(q.to)] : null }].concat(q.has && isFinite(q.L) ? [{ color: this.RED, ink: this.RED, vals: [], to: q.L, small: this.same(q) }] : []) } : null;
+    const sh = H >= 300 ? Math.round(clamp(H * 0.32, 110, 190)) : 0, side = W >= 340, over = side && W < 620 ? 94 : 0, R = side ? [0, 1].map((k) => ({ x: k * W / 2, y: over, w: W / 2, h: H - sh - over })) : [0, 1].map((k) => ({ x: 0, y: k * (H - sh) / 2, w: W, h: (H - sh) / 2 })), probe = (pts || Array.from({ length: 9 }, (_, k) => win[0] + (win[1] - win[0]) * (k + 0.5 + 0.0731) / 9)).filter((x) => pts || on(x)).map((x) => ({ x, v: at(x, n), f: lim(x) })), base = { xs, y0, y1, win, points: pts }, A = Object.assign({ R: R[0], now, old, sup: pts ? null : S, stemSup: pts && S, side: 'out', up: over ? 12 : 54, note: inf ? 'Drawn with n = 1000' : '' }, base), B = Object.assign({ R: R[1], now: inf ? null : now, lim: q.has ? L : null, probe, side: 'in', up: over ? 12 : 54, note: q.has || !inf ? '' : 'fₙ(x) does not settle. There is no limit function to integrate.' }, base);
+    const val = (v) => this.show(Number(v.toPrecision(4))), brief = W < 760, stops = this.STOPS.map((k) => (k === 'inf' ? '∞' : String(k))), step = this.STOPS.indexOf(ws.n), T = sh ? { R: { x: 0, y: H - sh, w: W, h: sh }, stops, units: this.UNITS, at: step, letter: 'n', later: C.done, title: '∫ fₙ dμ for n = 1, 2, 3, …', series: [{ color: OPC.z, ink: OPC.edge, vals: q.I, to: q.to, goal: q.has ? q.L : undefined, line: '#B3261E', lineInk: '#B3261E', say: q.has ? '∫ lim fₙ dμ = ' + val(q.L) : '', also: C.done && isFinite(q.to) ? [q.to, 'lim ∫ fₙ dμ ≈ ' + val(q.to)] : null }].concat(q.has && isFinite(q.L) ? [{ color: this.RED, ink: this.RED, vals: [], to: q.L, small: this.same(q) }] : []) } : null;
     const end = inf ? (isFinite(q.to) ? '≈ ' + val(q.to) : q.I[q.I.length - 1] === Infinity || q.wild ? '= ∞' : q.sunk ? '= −∞' : 'is unclear') : '= ' + this.show(q.I[step]), D = { span: this.span(), q, pts, heads: [{ R: over ? { x: 0, y: 0, w: W } : R[0], name: 'Outside:', color: OPC.edge, ...this.headTex('out', n, inf), end }, { R: over ? { x: 0, y: over / 2, w: W } : R[1], name: 'Inside:', color: this.RED, ...this.headTex('in', n, inf), end: inf ? (q.has ? '= ' + val(q.L) : 'does not exist') : end }] }; D.paint = (g) => { MsDraw.graph(g, A); MsDraw.graph(g, B); if (T) MsDraw.road(g, T); g.strokeStyle = INK.line; g.lineWidth = 1; g.beginPath(); if (side) { g.moveTo(W / 2 + 0.5, over); if (over) { g.moveTo(0, over + 0.5); g.lineTo(W, over + 0.5); g.moveTo(W / 2 + 0.5, over); } g.lineTo(W / 2 + 0.5, H - sh); } else { g.moveTo(0, R[1].y + 0.5); g.lineTo(W, R[1].y + 0.5); } if (sh) { g.moveTo(0, H - sh + 0.5); g.lineTo(W, H - sh + 0.5); } g.stroke(); }; return D;
   },
   /* ---------- the headings: lim (n → 12) ∫ xⁿ dμ and ∫ lim (n → 12) xⁿ dμ, with the typed function ---------- */
@@ -8481,16 +8558,15 @@ Object.assign(Meas, {
       try { const [x, y, w, hh] = put(svg), c = svg.cloneNode(true); c.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); c.setAttribute('width', w * 3); c.setAttribute('height', hh * 3); c.setAttribute('style', 'color:' + h.color); const im = new Image(); await new Promise((ok, no) => { im.onload = ok; im.onerror = no; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(c)); }); g.drawImage(im, x, y, w, hh); } catch (e) { word(n.tex, 15 * k); } }
   },
   same(q) { return q.has && ((isFinite(q.to) && isFinite(q.L) && Math.abs(q.to - q.L) < 4e-3 * (1 + Math.abs(q.L))) || (q.L === Infinity && (q.I[q.I.length - 1] === Infinity || q.wild)) || (q.L === -Infinity && q.sunk)); },
-  ask1() { if (this.lead._t === 'lim') return; this.lead._t = 'lim'; const t = ['\\lim_{n\\to\\infty}\\int f_n\\,d\\mu \\;\\stackrel{?}{=}\\; \\int \\lim_{n\\to\\infty} f_n\\,d\\mu', 'lim ∫ f_n dμ =? ∫ lim f_n dμ'], w = ['May a limit go inside the integral? Left: integrate ', it('f'), el('sub', {}, it('n')), ' first, then let ', it('n'), ' → ∞. Right: let ', it('n'), ' → ∞ first, at every point ', it('x'), ', then integrate.']; Tex.set(this.formula, t[0], t[1], 0); this.words.replaceChildren(...w); this.hint.replaceChildren(this.formula2, ...this.words.cloneNode(true).childNodes); Tex.set(this.formula2, t[0], t[1], 0); },
+  ask1() { if (this.lead._t === 'lim') return; this.lead._t = 'lim'; const t = ['\\lim_{n\\to\\infty}\\int f_n\\,d\\mu \\;\\stackrel{?}{=}\\; \\int \\lim_{n\\to\\infty} f_n\\,d\\mu', 'lim ∫ f_n dμ =? ∫ lim f_n dμ']; Tex.set(this.formula, t[0], t[1], 0); this.hint.replaceChildren(this.formula2); Tex.set(this.formula2, t[0], t[1], 0); },
+  /* One or two short lines; the theorems themselves are in the help. */
   sayLim(C, D) {
-    if (!D) return []; const q = D.q, s = (v) => this.show(Number(v.toPrecision(4))), out = [], same = this.same(q), sg = C.M[0].signed;
-    if (!C.done) { out.push(sg ? 'Left: the graph of fₙ. Every n gives one number ∫ fₙ dμ, a dot below. μ is signed, so f counts as negative where μ has negative mass.' : 'Left: the green area is ∫ fₙ dμ. Every n gives one number, a dot below.', q.has ? 'Right: at every fixed x the value fₙ(x) runs to its limit f(x), the dashed curve.' : 'Right: the dots show fₙ(x) at fixed points x. Watch whether they come to rest.', 'For every finite n both sides give the same number.' + (Store.ws.n === 'inf' ? '' : ' Is that still true at n = ∞?') + ' Guess first, then move n to ∞ or press Play.'); return out; }
-    if (!q.has) { out.push('For growing n the values fₙ(x) do not settle, so there is no pointwise limit, and nothing to integrate on the right.' + (isFinite(q.to) ? ' All the same, the integrals on the left tend to ' + s(q.to) + (Math.abs(q.to) < 1e-3 && q.pos ? '. So integrals that tend to 0 do not force the functions to converge at any point' : '') + '.' : '')); return out; }
-    if (same) out.push('Both orders give the same number, ' + s(q.L) + '. Here the limit may go inside the integral.');
-    else if (isFinite(q.to) && isFinite(q.L)) { const g = q.pos ? this.gone() : ''; out.push('The two orders give different numbers: ' + s(q.to) + ' and ' + s(q.L) + '. Here the limit must not go inside the integral.'); if (g) out.push({ up: 'Where does the area go? The spike gets thinner and taller. Every fixed x is left behind sooner or later, so fₙ(x) → ' + (q.L < 1e-9 ? '0' : 'f(x)') + '. But the area stays in the spike, over a set whose measure tends to 0.', away: 'Where does the area go? It moves off to infinity. It passes every fixed x and leaves 0 behind, but it never gets smaller.', flat: 'Where does the area go? It spreads out. The heights tend to 0 everywhere, but the breadth grows just as fast.' }[g]); }
-    else out.push('The integrals on the left do not tend to a finite number that can be recognised from the calculated ones.');
-    if (q.up) out.push('Why it is safe here: 0 ≤ f₁ ≤ f₂ ≤ …, and the monotone convergence theorem says that then both orders agree.' + (sg ? ' For a signed μ one uses it twice, for the positive and for the negative mass.' : '')); else if (!q.grows) out.push('Why it is safe here: all |fₙ| lie below one function g = sup |fₙ| with a finite integral, about ' + s(Number(q.J.toPrecision(2))) + (sg ? ' if all mass of μ is counted as positive' : '') + '. That is the dominated convergence theorem.'); else out.push((same ? 'The dominated convergence theorem does not explain this one' : 'Why no theorem helps') + ': the smallest function above all |fₙ| is g = sup |fₙ|, and its integral grows ' + (isFinite(q.J) ? 'without an end in sight, to ' + s(Number(q.J.toPrecision(3))) + ' for 128 functions' : 'beyond every bound') + (same ? '. The theorem is enough for the swap, but not necessary.' : '.' + (Store.ws.sup ? '' : ' Tick the box below to see g.')));
-    if (sg && q.pos && !same && isFinite(q.to)) out.push('Fatou’s lemma is about positive measures. For a signed one the limit outside may also be the smaller number.'); else if (q.pos && !same && isFinite(q.to)) out.push('Fatou’s lemma still holds for fₙ ≥ 0: ' + s(q.L) + ' ≤ ' + s(q.to) + '. Area can get lost in the limit, but it cannot appear from nowhere.'); out.push('All this comes from finitely many n and x. It is a strong hint, not a proof.'); return out;
+    if (!D) return []; const q = D.q, s = (v) => this.show(Number(v.toPrecision(4))), same = this.same(q), out = [];
+    if (!C.done) { out.push('Left: first integrate, then n → ∞.', 'Right: first n → ∞ at every x, then integrate.'); if (C.M[0].signed) out.push('Where μ is negative, area is subtracted.'); return out; }
+    if (!q.has) return ['The values fₙ(x) do not settle, so there is no limit function' + (isFinite(q.to) ? ', although ∫ fₙ dμ → ' + s(q.to) : '') + '.'];
+    if (same) return [q.up ? 'As far as tested, 0 ≤ f₁ ≤ f₂ ≤ …. So the monotone convergence theorem allows it.' : !q.grows ? 'As far as tested, all |fₙ| lie below one g with a finite integral. So the dominated convergence theorem allows it.' : 'No integrable g seems to lie above all |fₙ|. Dominated convergence is enough, but not necessary.'];
+    const g = q.pos && isFinite(q.to) && isFinite(q.L) ? this.gone() : ''; if (g) out.push({ up: 'The spike gets thinner and taller. Every fixed x is left behind, but the area stays.', away: 'The area moves off to infinity. Every fixed x is left behind, but the area stays.', flat: 'The area spreads out. The heights tend to 0, but the area stays.' }[g]); else if (!isFinite(q.to)) out.push('The integrals on the left do not settle on a finite number.');
+    if (q.grows) out.push('No integrable g seems to lie above all |fₙ|, so dominated convergence does not apply.'); return out;
   },
   readLim(C, D) {
     const ws = Store.ws, q = D.q, s = (v) => this.show(Number(v.toPrecision(4))), fn = () => [it('f'), el('sub', {}, it('n'))], dm = () => ['d', it('μ')], inside = ['∫ lim ', ...fn(), ' ', ...dm()]; if (ws.n !== 'inf') return [it('n'), ' = ' + ws.n + ': both sides give ', el('b', { text: this.show(q.I[this.STOPS.indexOf(ws.n)]) }), el('span', { class: 'ms-from ms-more', text: 'They can only differ at n = ∞.' })];
@@ -9383,7 +9459,7 @@ const Controls = {
     if (document.activeElement !== n) { n.value = fmtPlain(ws.r); n.classList.remove('bad'); }
     for (const b of document.querySelectorAll('[data-ball]')) b.setAttribute('aria-pressed', String((b.dataset.ball === 'closed') === ws.closed));
     const plain = Store.type === 'm', ball = plain || ws.lens === 'ball', fn = Store.fn;
-    $('rGroup').hidden = !ball; $('pGroup').hidden = !ball || fn || Store.solid; $('cmpGroup').hidden = !plain; $('cmpToggle').parentNode.hidden = Store.cube; $('lensHint').hidden = Store.cube ? coarse() : ball || ws.lens === 'scale' || (fn && (coarse() || (!Store.flat && ws.lens === 'angle'))); $('lensHint').textContent = Store.flat ? 'Point at any x to read the values there.' : fn ? 'Type other functions u and v on the left.' : Store.solid ? 'Drag the picture to turn it.' : 'Drag u and v in the picture.';
+    $('rGroup').hidden = !ball; $('pGroup').hidden = !ball || fn || Store.solid; $('cmpGroup').hidden = !plain; $('cmpToggle').parentNode.hidden = Store.cube; $('lensHint').hidden = Store.cube ? coarse() : ball || ws.lens === 'scale' || (fn && (coarse() || (!Store.flat && (ws.lens === 'angle' || ws.lens === 'perp')))); $('lensHint').textContent = Store.flat ? 'Point at any x to read the values there.' : fn ? 'Type other functions u and v on the left.' : Store.solid ? 'Drag the picture to turn it.' : 'Drag u and v in the picture.';
     for (const b of document.querySelectorAll('[data-add]')) { const k = b.dataset.add; b.lastChild.textContent = kindName(k); b.hidden = fn && k === 'domain'; }
     document.querySelector('[data-layout="graph"]').hidden = !fn; document.querySelector('[data-layout="plan"]').textContent = fn ? 'Plane' : 'Plan'; document.querySelector('[data-layout="3d"]').textContent = fn ? 'Plane in 3D' : '3D'; document.querySelector('[data-layout="both"]').classList.toggle('fn', fn);
     const cx = Store.space.key === 'c'; $('p2').hidden = !two; $('pPlus').hidden = $('pI').hidden = !cx;
@@ -9643,7 +9719,7 @@ const Persist = {
     if (Store.fn && Graphs.shown() && Scene.now) {
       /* the graphs and what the norm measures, below a heading with the formulas */
       const g = Graphs, D = g.D, three = !g.space.root.hidden, W = Math.max(320, g.root.clientWidth), h1 = (three ? g.space : g.main).root.clientHeight, n = D.cards.length, h2 = n ? 26 + Math.max(150, g.cards[0].root.clientHeight) : 0;
-      const lines = Scene.ok.map((r) => '<span style="color:' + r.color + '">■</span> ' + left({ index: App.index(r) }) + ' = ' + cut(r.text.trim())).concat(['<span style="color:' + VEC.u + '"><i>u</i></span> = ' + cut(ws.u) + ',  <span style="color:' + VEC.v + '"><i>v</i></span> = ' + cut(ws.v) + ',  in ' + escapeHtml(Core.spaceName(ws.fn)), ...(Scene.now.reads ? Scene.now.reads.map((q) => escapeHtml(q[2])) : [Scene.now.read ? escapeHtml(Scene.now.read[1]) : ''])]), head = 14 + 19 * lines.length;
+      const lines = Scene.ok.map((r) => '<span style="color:' + r.color + '">■</span> ' + left({ index: App.index(r) }) + ' = ' + cut(r.text.trim())).concat(['<i>u</i> = ' + cut(ws.u) + ',  <i>v</i> = ' + cut(ws.v) + ',  in ' + escapeHtml(Core.spaceName(ws.fn)), Key.html(Key.graphs(Scene.now)), ...(Scene.now.reads ? Scene.now.reads.map((q) => escapeHtml(q[2]).replace('^⊥', '<sup>⊥</sup>')) : [Scene.now.read ? escapeHtml(Scene.now.read[1]) : ''])]), head = 14 + 19 * lines.length;
       const one = three ? figureGraph3(D, W, h1, true) : figureGraph(g.plain(D), W, h1, true); one.layout.height += head; one.layout.margin = Object.assign({}, one.layout.margin, { t: one.layout.margin.t + head });
       one.layout.annotations = (one.layout.annotations || []).concat(lines.map((text, n) => ({ xref: 'paper', yref: 'paper', x: 0, y: 1, xanchor: 'left', yanchor: 'top', xshift: 14 - one.layout.margin.l, yshift: one.layout.margin.t - 8 - 19 * n, showarrow: false, text, font: { size: 13, color: INK.strong } })));
       out.push({ kind: three ? '3d' : 'graph', slot: 'G', W, H: h1 + head, fig: one, under: D.cards.map((c, k) => { const w = Math.floor(W / n), M = Object.assign({}, g.cardMargin(n), { t: 32 }), fig = figureParts(g.cardData(c, M), w, h2, true); fig.layout.annotations = fig.layout.annotations.concat({ xref: 'paper', yref: 'paper', x: 0, y: 1, xanchor: 'left', yanchor: 'bottom', xshift: 4 - M.l, yshift: 8, text: '<b>' + escapeHtml(c.head) + '</b> ' + escapeHtml(c.tell), showarrow: false, font: { size: 12, color: INK.strong } }); return { dx: k * w, W: w, H: h2, fig }; }) });
@@ -9651,7 +9727,7 @@ const Persist = {
     if (Store.cube) { if (Cube.D) out.push(Cube.figure()); return out; }
     if (Store.solid && Solid.D) {
       const [W, H] = Solid.size(), N = Scene.now, fig = figureSolid(Object.assign(Solid.data(), { camera: App.camera }), W, H, true), L = fig.layout, rows = N.all ? Scene.drawn() : [Scene.A];
-      const lines = rows.map((r) => '<span style="color:' + r.color + '">■</span> ' + left({ index: App.index(r) }) + ' = ' + cut(r.text.trim())).concat(N.read ? [escapeHtml(N.read[1])] : [], N.all ? ['<i>p</i> = ' + at + ', <i>r</i> = ' + fmt(ws.r) + ', ' + (ws.closed ? 'closed' : 'open') + (rows.length > 1 ? ' balls' : ' ball')] : ['<i>u</i> = ' + pointText(Scene.u, 4) + ', <i>v</i> = ' + pointText(Scene.v, 4)]), head = 14 + 19 * lines.length;
+      const lines = rows.map((r) => '<span style="color:' + r.color + '">■</span> ' + left({ index: App.index(r) }) + ' = ' + cut(r.text.trim())).concat(N.read ? [escapeHtml(N.read[1])] : [], N.all ? ['<i>p</i> = ' + at + ', <i>r</i> = ' + fmt(ws.r) + ', ' + (ws.closed ? 'closed' : 'open') + (rows.length > 1 ? ' balls' : ' ball')] : ['<i>u</i> = ' + pointText(Scene.u, 4) + ', <i>v</i> = ' + pointText(Scene.v, 4), Key.html(Key.plane(N))]), head = 14 + 19 * lines.length;
       L.height += head; L.margin = { l: 0, r: 0, t: head, b: 0 }; L.annotations = lines.map((text, n) => ({ xref: 'paper', yref: 'paper', x: 0, y: 1, xanchor: 'left', yanchor: 'top', xshift: 14, yshift: head - 8 - 19 * n, showarrow: false, text, font: { size: 13, color: INK.strong } }));
       out.push({ kind: '3d', slot: 'S', W, H: L.height, fig });
     }
@@ -9661,7 +9737,7 @@ const Persist = {
       const [W, H] = p.size(v), fig = k === '1d' ? figure1D(D, W, H, true) : k === 'plan' ? figurePlan(D, W, H, true) : figure3D(D, W, H, true), L = fig.layout;
       /* a heading with every formula in the colour of its row, then p, r and the kind of ball */
       const lines = p.layers.map((q) => { return '<span style="color:' + q.color + '">■</span> ' + left(q) + ' = ' + cut(q.row.text.trim()); });
-      if (!plain) { if (!p.layers.length) lines.push('<span style="color:' + Scene.A.color + '">■</span> ' + left({ index: App.index(Scene.A) }) + ' = ' + cut(Scene.A.text.trim())); if (Scene.now.read) lines.push(escapeHtml(Scene.now.read[1])); if (Scene.now.all && !Store.fn) lines.push('<i>p</i> = ' + at + ', <i>r</i> = ' + fmt(ws.r) + ', ' + (ws.closed ? 'closed' : 'open') + (p.layers.length > 1 ? ' balls' : ' ball')); else if (!Store.fn) lines.push('<i>u</i> = ' + pointText(Scene.u, 4) + ', <i>v</i> = ' + pointText(Scene.v, 4)); }
+      if (!plain) { if (!p.layers.length) lines.push('<span style="color:' + Scene.A.color + '">■</span> ' + left({ index: App.index(Scene.A) }) + ' = ' + cut(Scene.A.text.trim())); if (Scene.now.read) lines.push(escapeHtml(Scene.now.read[1])); if (Scene.now.all && !Store.fn) lines.push('<i>p</i> = ' + at + ', <i>r</i> = ' + fmt(ws.r) + ', ' + (ws.closed ? 'closed' : 'open') + (p.layers.length > 1 ? ' balls' : ' ball')); else if (!Store.fn) lines.push('<i>u</i> = ' + pointText(Scene.u, 4) + ', <i>v</i> = ' + pointText(Scene.v, 4)); const names = Key.plane(Scene.now); if (names.length) lines.push(Key.html(names)); }
       else
       lines.push('<i>p</i> = ' + at + ', <i>r</i> = ' + fmt(ws.r) + ', ' + (ws.closed ? 'closed' : 'open') + (p.layers.length > 1 ? ' balls, ' : ' ball, ') + dppText(p.layers));
       const headH = 14 + 19 * lines.length, legendH = k === '3d' || !plain ? 0 : 44 + 19 * p.layers.length; L.height = H + headH + legendH; L.margin = Object.assign({}, L.margin, { t: (k === '3d' ? 0 : L.margin.t) + headH, b: L.margin.b + legendH });
@@ -9999,6 +10075,13 @@ function selfTest() {
     const m = (mu, A) => fmt(Msr.integral(Msr.measure(mu, 1), Msr.set(A, 1), null).v, 5); T('counting and length of sets of numbers', '25 6 5 1 0 0 ∞', [['count', 'primes & [0, 100]'], ['count', '2Z & [0, 10]'], ['count', '(2N - 1) & [0, 10]'], ['dx', '[0, 1] \\ Q'], ['dx', 'Q'], ['dx', 'primes'], ['count', '2Z']].map((q) => m(...q)).join(' ').replace('Infinity', '∞'));
     const S = (t, f) => { try { const s = Core.parseSet(t, f); return [-2, 0, 0.5, 1, 2, 4].filter(s.has).join(','); } catch (e) { return e instanceof UserError ? 'no' : 'crash'; } }; T('sets in Operations', '-2,0,2,4 | 1 | 2 | 0,0.5,1,2 | -2,0,0.5,1,2,4 | no | no | -2,0,2,4', [['2Z'], ['2Z + 1'], ['primes'], ['[0, 1] U {2}'], ['Q'], ['Q', true], ['N', true], ['2Z', true]].map((q) => S(...q)).join(' | '));
     const F = OpMath.factor(Core.parseSet('2Z + 1', true), Core.formula('abs(x - y)', ['x', 'y'], ''), 1, 3); T('neighbours in the free product are odd', '-5 -3 -1 1 3 5 7', [...F.pts].sort((a, b) => a - b).join(' '));
+  });
+  guard('Orthogonal functions and hidden arrows', () => {
+    T('round factors', '0.05 0.1 0.2 1 2 5 10', [0.06, 0.12, 0.17, 1.3, 1.5, 6, 8].map((t) => Scene.round(t)).join(' '));
+    T('a function times a number', '2*x^2 | 0.5 | 3/(1 + x^2) | 2*(1 - x) | 2*exp(-x^2) | 5*(x < 1 ? 0 : 1) | x', [[2, 'x^2'], [0.5, '1'], [3, '1/(1 + x^2)'], [2, '1 - x'], [2, 'exp(-x^2)'], [5, 'x < 1 ? 0 : 1'], [1, 'x']].map(([s, t]) => Scene.times(s, t)).join(' | '));
+    { const at = (t) => { const F = Core.makeFunction(t, new Map()); return Core.valuesOf(Core.fnSpace({ vec: {}, points: [] }, { fn: { space: 'C', a: 0, b: 1 }, field: 'R' }).of(F), Float64Array.of(0.3)).re[0]; }; T('the text gives the same function', true, ['x^2', '1', '1/(1 + x^2)', '1 - x', 'x < 1/2 ? 0 : 1', 'exp(-x^2)'].every((t) => Math.abs(at(Scene.times(2, t)) - 2 * at(t)) < 1e-12)); }
+    { const a = (x, y, d) => ({ a: x, b: y, dash: d }), o = [0, 0]; T('arrows that others hide', 'true true false false false', [[a(o, [3, 3]), [a(o, [1, 1]), a([1, 1], [3, 3])]], [a(o, [1, 2]), [a(o, [1, 2])]], [a(o, [3, 3]), [a(o, [1, 1])]], [a(o, [3, 3]), [a(o, [1, 1]), a([1, 1], [3, 3], '4px')]], [a(o, [1, 2]), [a(o, [2, 1])]]].map(([q, l]) => hidden(q, l)).join(' ')); }
+    { const back = (q) => { const s = JSON.parse(JSON.stringify(defaultState())); Object.assign(s.spaces.if, q); const w = sanitizeState(s).state.spaces.if; return [w.others, w.chose && w.chose.own + ' > ' + w.chose.pick].join(' '); }; T('the switch and the choice are saved', 'false  | true x > 2*x^2 | false  | false ', [{}, { others: true, chose: { own: 'x', pick: '2*x^2' } }, { others: 'yes', chose: { own: 5 } }, { chose: 'x' }].map(back).join(' | ')); }
   });
   guard('inner products', () => {
     for (const [f, key, field, want] of [['x1*y1+x2*y2', 2, 'R', 'none'], ['2*x1*y1+x1*y2+x2*y1+2*x2*y2', 2, 'R', 'none'], ['x1*y1-x2*y2', 2, 'R', 'pos zero'], ['x1*y1', 2, 'R', 'zero'], ['x1*y1+x2*y2+x1*y2', 2, 'R', 'sym'], ['x*y', 1, 'R', 'none'], ['-x*y', 1, 'R', 'pos'], ['z*conj(w)', 'c', 'C', 'none'], ['re(z*conj(w))', 'c', 'R', 'none'], ['re(z*conj(w))', 'c', 'C', 'lin'], ['z*conj(w)', 'c', 'R', 'real'], ['conj(z)*w', 'c', 'C', 'lin'], ['z*w', 'c', 'C', 'sym pos']]) T('inner product axioms, ' + f + ' over ' + field, want, kit('i', key, f, { field }).axioms());

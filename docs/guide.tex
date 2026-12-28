@@ -271,7 +271,7 @@ this.
 
 \begin{description}[style=nextline]
   \item[\key{Balls}] The ball around $p$ with radius $r$, for every visible norm. The unit
-    sphere around $0$ is drawn as a thin line for comparison.
+    sphere around $0$ is drawn as a thin line for comparison, because every ball is a moved and stretched copy of the unit ball.
   \item[\key{Triangle inequality}] The vector $u+v$ lies on the sphere of radius
     $\norm{v}$ around $u$. For a norm this sphere stays inside the closed ball of radius
     $\norm{u}+\norm{v}$ around $0$. If it sticks out, the inequality fails.
@@ -293,6 +293,8 @@ themselves are drawn as transparent solids. The lines on a solid are its section
 coordinate planes through its centre: solid lines if the boundary belongs to the ball, dashed
 lines if it does not. Drag to turn the picture, and move $p$, $u$ and $v$ with one slider for
 each coordinate.
+
+\textbf{The key.} The names of the vectors stand in the key below the picture, each with the colour of its arrow or graph: $u$, $v$, $u+v$ and so on.
 
 \textbf{Subspaces.} A \key{Subspace} row restricts $V$ to a line or a plane. The app tests whether
 the set really is a subspace and otherwise says why not, with numbers. On a subspace the
@@ -389,7 +391,8 @@ second argument, the app points that out.
     $\lambda>0$ the angle stays the same.
   \item[\key{Orthogonal complement} (functions)] The set $u^\perp=\{g\in V:\ip{g}{u}=0\}$. Every member has the form
     \[ g=f-\frac{\ip{f}{u}}{\ip{u}{u}}\,u\qquad\text{with } f\in V. \]
-    The picture shows the member that belongs to $f=v$, several more in thin lines, and in the plane of $u$ and $v$ the line on which $\ip{\cdot}{u}$ is $0$.
+    The dark green graph is the member $w$ that belongs to $f=v$. \key{Show} adds other members in light green. Click one, and it becomes the dark one:
+    then $v$ is the function $f$ that it comes from. In the plane of $u$ and $v$ the green line is the set on which $\ip{\cdot}{u}$ is $0$.
 \end{description}
 
 For functions there is a second view, the \emph{plane spanned by} $u$ \emph{and} $v$. Its points are the
