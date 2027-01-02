@@ -52,7 +52,8 @@ You can also download `index.html` and open it directly. It needs an internet co
 
 ## Suggestions
 
-If you have any suggestions, or if you find a mistake, please message me privately on [LinkedIn](ADD-YOUR-LINKEDIN-URL-HERE).
+If you have any suggestions, or if you find a mistake, please message me privately on [LinkedIn](www.linkedin.com/in/
+dylan-wood-uct).
 
 ## Code and credits
 
