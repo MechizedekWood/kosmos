@@ -1,82 +1,79 @@
 # Kosmos
 
-**One set, many spaces. See how a metric, a norm, an inner product or a measure shapes the space it is defined on.**
+An interactive visualiser for metric, normed, inner product and measure spaces. Type a formula and see the balls, angles or integrals that it gives.
 
-**Open the app: https://mechizedekwood.github.io/kosmos/**
+**[Open Kosmos](https://mechizedekwood.github.io/kosmos/)** · [Read the guide (PDF)](docs/guide.pdf)
 
-![The balls of the norm (|x1|^q + |x2|^q + |x3|^q)^(1/q) on R^3 as q moves from 0.5 to 8](docs/demo.gif)
+![The balls of the formula (|x1|^q + |x2|^q + |x3|^q)^(1/q) on R^3 as q moves between 0.5 and 8](docs/demo.gif)
 
-## Why I made Kosmos
+*Balls of the ℓ<sup>q</sup> family on ℝ³ as q moves between 0.5 and 8. For q < 1 the ball is not convex, and the formula is not a norm.*
 
-When I first studied metric and normed spaces, I struggled to conceptualise the difference between two spaces that are defined over the same set but have different metrics or norms. In my mind the set *was* the space. ℝ² was the plane, and the plane looked the way it always had. The metric or norm was something extra that we attached to it afterwards, and it pertained only to notions such as convergence.
+## Motivation
 
-However, this is not how the definition reads. A metric space is a pair (*X*, *d*), and the metric is as much a part of the space as the set is. On its own, ℝ² is only a collection of points. It does not tell us which points are close to one another, how long a vector is, or what a ball looks like. All of this comes from the metric, and so if we change the metric then we change the space, even though not a single point has moved.
+When I first studied metric and normed spaces, I struggled to see the difference between two spaces defined over the same set but with different metrics or norms. In my mind the set *was* the space. ℝ² was the plane, and the metric was something we attached to it afterwards, which only mattered for notions such as convergence.
 
-I could repeat this definition long before I could picture it. Kosmos is the picture I was missing. It is mainly aimed at those who are trying to build intuition while studying these spaces, and it allows you to hold the set fixed, change the structure on top of it, and see the space change in front of you.
+However, a metric space is a pair (*X*, *d*), and the metric is as much a part of the space as the set is. The open ball of radius 1 around the origin of ℝ² is a disc in the Euclidean metric, a diamond in the taxicab metric and a square in the maximum metric. The points of ℝ² are the same in all three cases. What changes is which of them lie within distance 1 of the origin. I made Kosmos so that students can see this for themselves.
 
-## The same set, but not the same space
+Kosmos is not meant to be an exhaustive visualiser. It is a way for students who are learning these topics for the first time to gain some visual intuition from common examples. This is why you cannot see what some obscure pseudometric looks like on ℝ¹¹, but you can see what a metric looks like on ℝ² or on ℤ.
 
-Consider ℝ² with three different metrics. With the usual distance, the points within distance 1 of the origin form a disc. If we instead add up the horizontal and vertical distances, then they form a diamond, and if we keep only the larger of the two, they form a square. The set is ℝ² in all three cases, but the answer to "which points are near the origin?" is different each time.
+## What you can explore
 
-One might ask whether this difference matters, or whether it is only a matter of how we draw things. There are really two questions here, and it helped me to keep them apart.
+| Space | You define | On | You can see |
+|:--|:--|:--|:--|
+| **Metric** | *d*(*x*, *y*) | subsets of ℝ, ℝ², ℝ³ and ℂ, such as ℤ, ℚ or a sphere | open and closed balls, products, quotients and free products |
+| **Normed** | ‖*x*‖ | ℝ, ℝ², ℝ³, ℂ and spaces of functions | balls, the triangle inequality, scaling, the parallelogram law and nearest points |
+| **Inner product** | ⟨*x*, *y*⟩ | ℝ, ℝ², ℂ and spaces of functions | balls and the parallelogram law, and for functions also angles, projections and orthogonal complements |
+| **Measure** | *μ* | subsets of ℝ, ℝ² and ℝ³ | the measure of a set, integrals, limits of integrals, and the Hahn and Jordan decompositions |
 
-**Do the two metrics agree on what it means to converge?** The disc, the diamond and the square do. Inside each of them we can fit a smaller copy of the others, and so a sequence that converges in one of these spaces also converges in the other two. In the language of topology, the three metrics have the same open sets.
+You can draw several metrics, norms or inner products on the same axes to compare them.
 
-**Do the two spaces have the same geometry?** Here the three metrics do not agree, since their distances, their balls and their shortest paths are different. Therefore the metric is about more than convergence: two spaces can agree on every limit and still look nothing alike.
-
-For other metrics even the first answer changes. In the discrete metric, every point is at distance 1 from every other point. The open ball of radius 1 is then a single point, and the only sequences that converge are those that eventually stop moving. It is still the same set ℝ², yet hardly anything we associate with the plane is left.
-
-## What changes when the structure changes
-
-The four parts of Kosmos all tell this story, each with a different kind of structure.
-
-### The metric decides what is near
-
-A metric assigns a distance to every pair of points, and with it we obtain balls, open sets and convergence. In Kosmos you write the metric yourself, on subsets of ℝ, ℝ², ℝ³ or ℂ, and several metrics can be drawn on the same set at once.
-
-The set still matters, of course, since a ball contains only points of the space. In ℤ with the usual distance, every open ball of radius 1 is a single point. On a sphere, we get one space if we measure in a straight line and another if we measure along the surface, although both have exactly the same points.
-
-![Balls around the north pole of a sphere, measured in a straight line and along the surface](docs/space.png)
-
-We can also build new spaces from old ones, as products, quotients and free products. In a quotient we glue points together, so that a flat sheet becomes a cylinder, a torus or a Klein bottle.
-
-### The norm decides what is long
-
-In a vector space we can add and scale, and a norm is a length that respects both. Its unit ball determines the whole geometry, because every other ball is simply a scaled and shifted copy of it. Thus to see the unit ball is, in a sense, to see the space.
-
-On ℝ² and ℝ³ all norms agree on convergence, which is perhaps why the difference between them is so easy to overlook. This is no longer true once the vectors are functions. On C[0, 1], for example, the functions *xⁿ* tend to 0 if we measure the area under the graph, but not if we measure the greatest value, which is always 1. The set of functions is the same, and yet the two norms disagree on whether the sequence converges at all.
-
-![Three norms of the difference of the same two functions](docs/functions.png)
-
-### The inner product decides what is perpendicular
-
-An inner product gives us length and, in addition, angle. It is tempting to think of a right angle as a property of the two vectors, but it depends on the inner product as well. The vectors (1, 1) and (1, −1) are orthogonal in the usual inner product, but not in ⟨*x*, *y*⟩ = *x*₁*y*₁ + 3*x*₂*y*₂. The same idea carries over to functions, where Kosmos shows angles, projections and orthogonal complements.
-
-### The measure decides what is large
-
-A measure assigns a size to the sets in a space, and here too the set on its own does not tell us the answer. The interval [0, 2] has length 2, but it contains infinitely many points if we count them, and its size may be 0 if all of the mass sits somewhere else. Consequently, the integral of a function depends on the measure as much as it does on the function, and Kosmos draws the two side by side.
-
-![One function integrated with length and with a counting measure](docs/integral.png)
-
-This part also covers σ-algebras, limits of integrals, and signed measures, which can take mass away as well as add it. For these, the Hahn decomposition splits the set into a positive and a negative part, and the Jordan decomposition splits the measure itself.
-
-![A signed measure on the plane, split into the green set P and the pink set N, with a small set E that tests N](docs/hahn.png)
-
-## Intuition, not proof
-
-Kosmos is meant to help you see what a definition says, and it does not replace the proof. When it finds vectors that break an axiom of a norm or an inner product, it shows them, and one counterexample is enough to settle the matter. When it finds none, however, nothing has been proved, since the axioms are statements about all vectors and a computer can only ever check finitely many.
-
-The value of a picture is rather that it suggests what is true, and often why. The proof is then easier to find, because you know what you are trying to show.
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/space.png" alt="Two balls around the north pole of a sphere"><br><b>Metric.</b> Two balls of the same radius on a sphere, with distance measured in a straight line and along the surface.</td>
+    <td width="50%" valign="top"><img src="docs/functions.png" alt="The graphs of two functions and three distances between them"><br><b>Norm.</b> Three norms give three different distances between the same two functions.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/integral.png" alt="One function integrated with two measures"><br><b>Measure.</b> The same function integrated with length and with a counting measure.</td>
+    <td width="50%" valign="top"><img src="docs/hahn.png" alt="A rectangle split into a green set P and a pink set N"><br><b>Signed measure.</b> A Hahn decomposition of a rectangle into a positive set <i>P</i> and a negative set <i>N</i>.</td>
+  </tr>
+</table>
 
 ## Using Kosmos
 
-Kosmos runs in the browser, at the link above. You can also download `index.html` and open it. There is nothing to install, but the page loads three libraries from the internet when it starts. The [guide (PDF)](docs/guide.pdf) explains every picture, how to type formulas, and the limits of the numerical methods.
+Kosmos runs in the browser, and there is nothing to install. Type your own formula or choose one from **Examples**, then move the points and sliders and watch the picture change. **Share** copies a link to your work, and **Export** saves the picture.
 
-The code is in `index.html` in readable form, and there is no build step. Add `?selftest` to the address to run the built-in tests. This version was tested with scripts in Chromium. Safari, Firefox and physical phones have not been tested yet.
+You can also download `index.html` and open it directly. It needs an internet connection when it starts, because it loads three libraries.
+
+## Limitations
+
+- **A picture is not a proof.** For norms and inner products, Kosmos searches for a counterexample to the axioms. One counterexample settles the matter, but finding none proves nothing. For metrics it does not test symmetry or the triangle inequality.
+- **Values are approximate.** Most pictures and integrals are computed numerically, so very thin features can be missed.
+- **Browsers.** This version was tested in Chromium. It has not been tested systematically in Safari, Firefox or on phones.
+
+## Suggestions
+
+If you have any suggestions, or if you find a mistake, please message me privately on [LinkedIn](ADD-YOUR-LINKEDIN-URL-HERE).
+
+## Code and credits
+
+The code is in `index.html`, with no build step. Add `?selftest` to the address to run the built-in tests.
+
+I had the idea, set the requirements and decided what the pictures should show. Claude, an AI model made by Anthropic, wrote the code and the guide.
+
+Kosmos uses [Math.js](https://mathjs.org) 15.3.0 (Apache 2.0) to read formulas, [Plotly.js](https://github.com/plotly/plotly.js) 4.3.1 (MIT) to draw plots and [MathJax](https://www.mathjax.org) 4.1.3 (Apache 2.0) to typeset mathematics. The interface is modelled on the [Desmos Graphing Calculator](https://www.desmos.com/calculator), and the colours are from the colour-blind safe palette of Masataka Okabe and Kei Ito. This project is not connected with Desmos, or with other software called Kosmos.
+
+Thank you to my friends who tried Kosmos and shared their feedback (especially Kate, for suggesting visualising operations on metric spaces).
 
 ## Related work
 
-These projects cover similar ground. They are ordered by how closely they relate to this one, the closest first. The descriptions follow each project's own page, as of December 2026. No code, text or images were taken from any of them.
+The projects closest to this one are [Mathematical Spaces Explorer](https://github.com/hossbh/Mathematical-Spaces-Explorer) by hossbh and [Metric Lab](https://github.com/Bradwave/metric-lab) by Bradwave.
+
+<details>
+<summary><b>All 28 related projects</b></summary>
+
+<br>
+
+The closest projects come first. The descriptions follow each project's own page, as of December 2026. No code, text or images were taken from any of them.
 
 1. **[Mathematical Spaces Explorer](https://github.com/hossbh/Mathematical-Spaces-Explorer)** by hossbh ([live](https://hossbh.github.io/Mathematical-Spaces-Explorer)). An interactive explorer of many mathematical spaces, from finite topologies through metric, normed, Banach and Hilbert spaces to measure spaces, Sobolev spaces and manifolds. It draws balls for several metrics and checks axioms on the user's own numbers.
 2. **[Metric Lab](https://github.com/Bradwave/metric-lab)** by Bradwave. Compares definitions of distance on the plane: balls, shortest paths, bisectors, conics and Voronoi diagrams, with a sample-based search for counterexamples to the metric axioms.
@@ -107,28 +104,25 @@ These projects cover similar ground. They are ordered by how closely they relate
 27. **[ProbApp](https://github.com/ismayc/ProbApp)** by Chester Ismay and Logan Soich ([live](https://ismayc.github.io/ProbApp/)). A calculator for probabilities under 21 distributions and one of your own.
 28. **[Cantor Function](https://demonstrations.wolfram.com/CantorFunction/)**, Wolfram Demonstrations Project. The first steps towards the devil's staircase, with a zoom near 0.
 
-If your work belongs in this list, or is described wrongly, please open an issue.
+If your work belongs in this list, or is described wrongly, please let me know.
 
-## Credits
+</details>
 
-- **Interface.** The rows, sliders and live picture are modelled on the [Desmos Graphing Calculator](https://www.desmos.com/calculator). This project is not connected with Desmos.
-- **Name.** This project is not connected with other software called Kosmos, such as the AI scientist by Edison Scientific.
-- **[Math.js](https://mathjs.org)** 15.3.0 by Jos de Jong and contributors reads and evaluates the formulas. Apache License 2.0.
-- **[Plotly.js](https://github.com/plotly/plotly.js)** 4.3.1 by Plotly, Inc. draws the plots. MIT License.
-- **[MathJax](https://www.mathjax.org)** 4.1.3 by the MathJax Consortium typesets the formulas. Apache License 2.0.
-- **Colours.** The rows use the colour-blind safe palette of Masataka Okabe and Kei Ito.
-- **Mathematics.** Textbooks and papers that cover it: W. Rudin, *Principles of Mathematical Analysis*; J. R. Munkres, *Topology*; M. Ó Searcóid, *Metric Spaces*; M. M. Deza and E. Deza, *Encyclopedia of Distances*; D. L. Cohn, *Measure Theory*; G. B. Folland, *Real Analysis*. The free product follows G. Bell and A. Dranishnikov, *On asymptotic dimension of groups* (2001).
+<details>
+<summary><b>Further reading</b></summary>
 
-## Thanks
+<br>
 
-Thank you to my friends who tried Kosmos and shared their feedback and suggestions. It is better because of them. The operations on metric spaces were Kate's idea.
+- W. Rudin, *Principles of Mathematical Analysis*
+- J. R. Munkres, *Topology*
+- M. Ó Searcóid, *Metric Spaces*
+- M. M. Deza and E. Deza, *Encyclopedia of Distances*
+- D. L. Cohn, *Measure Theory*
+- G. B. Folland, *Real Analysis*
+- G. Bell and A. Dranishnikov, *On asymptotic dimension of groups* (2001), for the free product
 
-## How it was made
-
-I had the idea, set the requirements, and decided what the pictures should show. The code and the guide were written by Claude, an AI model made by Anthropic, to those instructions.
-
-[MechizedekWood](https://github.com/MechizedekWood)
+</details>
 
 ## Licence
 
-[MIT](LICENSE). The three libraries are loaded from a public server and keep their own licences.
+[MIT](LICENSE), by [MechizedekWood](https://github.com/MechizedekWood). The three libraries keep their own licences.
